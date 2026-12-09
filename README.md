@@ -2,7 +2,7 @@
 
 Scores listed companies the way a lender would: **ESG disclosure quality** (SEBI BRSR, FY2024-25), **financial health** (sector-relative), and, in progress, **climate risk** (TCFD), then combines them into a composite credit-ESG score.
 
-> Status: independent research, ongoing. 9 companies scored on ESG; financials loaded from audited results for 6 so far.
+> Status: independent research, ongoing. All 9 companies are scored on the same 39-indicator ESG template; financials are loaded from audited results for 6 so far (Nestle, Britannia and Tata Steel next).
 
 ## Companies
 NTPC, POWERGRID, ONGC, ITC, HUL, Nestle India, Britannia, Tata Steel, Tata Motors.
@@ -18,7 +18,7 @@ NTPC, POWERGRID, ONGC, ITC, HUL, Nestle India, Britannia, Tata Steel, Tata Motor
 Robustness: scenario tests and a 5,000-draw Dirichlet Monte Carlo over weights.
 
 ## Early finding
-ESG disclosure quality varies little across the companies (Core ESG about 70-77) while financial health varies widely (29-100); the two are only weakly related (Spearman -0.16, n=8). Disclosure scores alone do not separate credit strength.
+ESG disclosure quality varies little across the companies (Core ESG 69.9-76.9) while financial health varies widely (29-100); the two are only weakly related (Spearman -0.18, n=9, not significant). Disclosure scores alone do not separate credit strength.
 
 ## Repo layout
 - `BRSR_Extraction_Template.xlsx` - indicator-level extraction and live scoring formulas
@@ -40,6 +40,6 @@ Notebooks open in Google Colab; upload the workbooks when prompted.
 
 ## Limitations
 - Small sample (9 companies), so sector bands are fixed Good/Poor ranges, not peer quartiles.
-- Tata Motors' ESG score came from an earlier methodology and is being re-scored on the 39-indicator template; do not rank it against the others yet.
+- Tata Motors' BRSR covers the standalone Commercial Vehicle business only, so its ESG score and its standalone financials describe the same perimeter; the passenger-vehicle business and JLR are outside both.
 - Some current-ratio values are proxies from Screener data until the filing figures are loaded.
 - BRSR PDFs are not included; they are public on company and exchange sites.

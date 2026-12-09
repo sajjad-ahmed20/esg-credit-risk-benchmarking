@@ -1,5 +1,5 @@
 Company_ID,Company_Name,Sector,Financial_Health_Score,ESG_for_composite,ESG_basis,Sector_Risk_Flag
-TATAMOT,"Tata Motors (standalone, as originally reported FY25)",Manufacturing,62.6,63.5,Imported baseline (Full ESG),Climate engine
+TATAMOT,"Tata Motors (standalone, as originally reported FY25)",Manufacturing,62.6,73.0,Core ESG,Climate engine
 TATASTEEL,Tata Steel,Manufacturing,29.2,70.9,Core ESG,Climate engine
 ONGC,ONGC (standalone),Energy,100.0,69.9,Core ESG,Climate engine
 NTPC,NTPC Limited (standalone),Energy,56.8,75.2,Core ESG,Climate engine

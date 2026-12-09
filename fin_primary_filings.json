@@ -143,7 +143,7 @@
   "display_name": "Tata Motors (standalone, as originally reported FY25)",
   "basis_for_scoring": "standalone",
   "source": "Tata Motors audited results FY2025 as originally reported (13 May 2025): https://cv.tatamotors.com/assets/cv/files/investors/2025/05/nsebseletterfinal.pdf",
-  "brsr_boundary": "standalone TML, inferred from the BRSR Core assurance statement ('covering TML'; wider group only under GRI) - Section A not seen",
+  "brsr_boundary": "standalone TML, Commercial Vehicle business only - confirmed from BRSR Section A Q13 (80th Integrated Annual Report, p.182). BRSR turnover Rs 68,023 crore and net worth Rs 32,041 crore are within about 2% and 4% of the model's standalone sales and equity+reserves; the residual is consistent with the BRSR excluding the Tata Cummins joint operation",
   "notes": "Pre-demerger Tata Motors Ltd including its proportionate share of the Tata Cummins joint operation. Consolidated (incl. JLR) is kept as the alternative perimeter, using continuing operations only: the Rs 4,871 Cr gain on the Tata Motors Finance merger (discontinued operations) is excluded from net profit.",
   "standalone": {
    "sales": 69419,
