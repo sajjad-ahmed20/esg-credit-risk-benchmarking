@@ -40,6 +40,6 @@ Notebooks open in Google Colab; upload the workbooks when prompted.
 
 ## Limitations
 - Small sample (9 companies), so sector bands are fixed Good/Poor ranges, not peer quartiles.
-- Tata Motors' BRSR covers the standalone Commercial Vehicle business only, so its ESG score and its standalone financials describe the same perimeter; the passenger-vehicle business and JLR are outside both.
+- Tata Motors' BRSR covers standalone TML, Commercial Vehicle business only (JLR excluded). The financial model uses standalone figures as originally reported for FY25; BRSR turnover (Rs 68,023 crore) is within about 2% of model sales (Rs 69,419 crore), but the model's source also includes the Tata Cummins joint operation that the BRSR excludes, so the perimeters are close, not identical.
 - Some current-ratio values are proxies from Screener data until the filing figures are loaded.
 - BRSR PDFs are not included; they are public on company and exchange sites.
