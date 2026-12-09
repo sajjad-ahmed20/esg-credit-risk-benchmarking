@@ -5,26 +5,10 @@
     "POWERGRID": "consolidated, filing loaded, score 57.5",
     "TATAMOT": "standalone as originally reported, filing loaded, score 62.6 (consolidated alternative 70.6)",
     "ONGC": "standalone, filing loaded, score 100.0 (consolidated alternative 55.9)",
-    "HUL": "consolidated as originally reported, filing loaded, score ~89.0 (standalone 88.7)"
+    "HUL": "consolidated as originally reported, filing loaded, score ~89.0 (standalone 88.7)",
+    "NESTLEIND": "standalone (BRSR Q13 confirmed), filing loaded, score 89.6 (consolidated alternative 89.5)",
+    "BRITANNIA": "consolidated (BRSR Q13 confirmed), filing loaded, score 86.3 (standalone alternative 85.6)",
+    "TATASTEEL": "consolidated (BRSR covers both; consolidated verified aligned), filing loaded, score 28.2 (standalone alternative 63.4, would rank 6th)"
   },
-  "todo": [
-    {
-      "company_id": "NESTLEIND",
-      "priority": 3,
-      "status": "todo",
-      "note": "Confirm BRSR boundary. Mar-2025 is a clean 12-month year. Currently proxy current ratio 0.71."
-    },
-    {
-      "company_id": "BRITANNIA",
-      "priority": 4,
-      "status": "todo",
-      "note": "Confirm BRSR boundary. Currently proxy current ratio 0.92."
-    },
-    {
-      "company_id": "TATASTEEL",
-      "priority": 5,
-      "status": "todo",
-      "note": "BRSR reports standalone and consolidated; consolidated verified as aligned. Rank 9th in every scenario, so lowest priority."
-    }
-  ]
+  "todo": []
 }

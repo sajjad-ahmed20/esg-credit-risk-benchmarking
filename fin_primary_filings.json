@@ -279,5 +279,146 @@
    "total_assets": 79880,
    "total_assets_prev": 78499
   }
+ },
+ "NESTLEIND": {
+  "name": "Nestle India",
+  "display_name": "Nestle India (standalone, FY25 audited)",
+  "basis_for_scoring": "standalone",
+  "source": "Nestle India audited results FY2025 (24 Apr 2025), NSE iXBRL integrated filings: standalone https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_86607_24042025185040_iXBRL_WEB.html ; consolidated https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_86609_24042025185236_iXBRL_WEB.html",
+  "brsr_boundary": "standalone Nestle India Limited - confirmed from BRSR Section A Q13 (NSE filing 03.06.2025). BRSR net worth Rs 4,117.15 crore equals filing equity capital + other equity exactly (96.42 + 4,020.73). BRSR turnover Rs 20,077.5 crore vs revenue Rs 20,201.56 crore.",
+  "notes": "12-month year to 31 Mar 2025 (the prior comparative was a 15-month period). Operating profit = revenue less materials, stock-in-trade, inventory change, employee cost, other expenses and CSR expense (Rs 4,773.71 crore); excludes other income and the exceptional gain. Exceptional gain (pre-tax Rs 290.82 crore standalone, Rs 183.42 crore consolidated) is presented as a gain; the filing carries no description or tax effect, and its cash-flow reversal as an investing item suggests a disposal gain. Post-tax value estimated at the 25.168% statutory rate. Consolidated net profit is total profit after the share of associates/JV loss (Rs 23.95 crore): 3,207.59, which matches the company's reported headline; standalone headline 3,314.50 also matches press reports. Borrowings = non-current 22.48 + current 730.86, leases excluded. No SEBI ratio table (no listed debt). total_assets_prev (31 Mar 2024) is Screener's consolidated figure used for both perimeters because the FY24 filing could not be fetched; effect on ROA is small (standalone and consolidated assets differ by about 1%).",
+  "standalone": {
+   "sales": 20201.56,
+   "op_profit": 4773.71,
+   "other_income": 58.86,
+   "interest": 136.0,
+   "depreciation": 539.92,
+   "pbt": 4447.47,
+   "net_profit": 3314.5,
+   "exceptional_posttax": 217.6,
+   "equity_capital": 96.42,
+   "reserves": 4020.73,
+   "borrowings": 753.34,
+   "current_assets": 3734.16,
+   "current_liabilities": 4685.35,
+   "total_assets": 12323.89,
+   "total_assets_prev": 10523
+  },
+  "consolidated": {
+   "sales": 20201.56,
+   "op_profit": 4773.71,
+   "other_income": 58.86,
+   "interest": 136.0,
+   "depreciation": 539.92,
+   "pbt": 4340.07,
+   "net_profit": 3207.59,
+   "exceptional_posttax": 137.3,
+   "equity_capital": 96.42,
+   "reserves": 3913.79,
+   "borrowings": 753.34,
+   "current_assets": 3734.16,
+   "current_liabilities": 4685.35,
+   "total_assets": 12193.32,
+   "total_assets_prev": 10523
+  }
+ },
+ "BRITANNIA": {
+  "name": "Britannia Industries",
+  "display_name": "Britannia (consolidated, FY25 audited)",
+  "basis_for_scoring": "consolidated",
+  "source": "Britannia audited results FY2025 (8 May 2025): consolidated NSE iXBRL https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_89894_08052025234803_iXBRL_WEB.html ; consolidated and standalone statements and prior-year comparatives from the FY2024-25 annual report https://media.britannia.co.in/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+  "brsr_boundary": "consolidated - confirmed from BRSR Section A Q13: 'The disclosures under this report are made on a consolidated basis, unless otherwise specified.' (assurance: TUV SUD, reasonable assurance on BRSR Core). CSR details in the BRSR are given on a standalone basis (turnover Rs 16,859.22 crore, net worth Rs 3,886.55 crore).",
+  "notes": "Consolidated lines match between the NSE filing and the annual report to the rupee-crore. Standalone alternative taken from the annual report: its equity capital + other equity (24.09 + 3,862.46 = 3,886.55) equals the BRSR's standalone net worth, and the standalone current ratio computed from the balance sheet (3,436.43 / 3,348.13 = 1.026) matches the company's reported 1.03 (Note 51). Operating profit = revenue less materials, stock-in-trade, inventory change, employee cost and other expenses, excluding other income and the exceptional item. Exceptional item is a voluntary-retirement COST of Rs 24.79 crore (not a gain), so exceptional_posttax is 0 and it is left inside profit. Consolidated net profit is after a Rs 10.74 crore share of associate/JV loss. Borrowings are non-current plus current borrowings; lease liabilities (Rs 21.7 crore consolidated) excluded. Standalone depreciation (284.67) is derived from the P&L face. Note: Britannia's financial year 2024-25 is a clean 12 months.",
+  "standalone": {
+   "sales": 17295.92,
+   "op_profit": 3063.65,
+   "other_income": 250.68,
+   "interest": 137.1,
+   "depreciation": 284.67,
+   "pbt": 2867.77,
+   "net_profit": 2130.72,
+   "exceptional_posttax": 0,
+   "equity_capital": 24.09,
+   "reserves": 3862.46,
+   "borrowings": 1216.55,
+   "current_assets": 3436.43,
+   "current_liabilities": 3348.13,
+   "total_assets": 8019.72,
+   "total_assets_prev": 8370.84,
+   "reported_ratios": {
+    "current_ratio": 1.03
+   }
+  },
+  "consolidated": {
+   "sales": 17942.67,
+   "op_profit": 3187.15,
+   "other_income": 227.09,
+   "interest": 138.8,
+   "depreciation": 313.34,
+   "pbt": 2937.31,
+   "net_profit": 2177.86,
+   "exceptional_posttax": 0,
+   "equity_capital": 24.09,
+   "reserves": 4331.63,
+   "borrowings": 1224.77,
+   "current_assets": 3913.68,
+   "current_liabilities": 3618.26,
+   "total_assets": 8838.55,
+   "total_assets_prev": 9073.56
+  }
+ },
+ "TATASTEEL": {
+  "name": "Tata Steel",
+  "display_name": "Tata Steel (consolidated, FY25 audited)",
+  "basis_for_scoring": "consolidated",
+  "source": "Tata Steel audited results FY2025 (13 May 2025): results release https://www.tatasteel.com/media/23820/bsenserelease.pdf (consolidated and standalone, with prior year and Reg 52(4) ratios); consolidated NSE iXBRL https://nsearchives.nseindia.com/corporate/ixbrl/INTEGRATED_FILING_INDAS_90622_13052025231029_iXBRL_WEB.html ; consolidated financial statements https://www.tatasteel.com/media/23866/financials-consolidated-fy24-25.pdf",
+  "brsr_boundary": "consolidated - the BRSR reports standalone and consolidated, and consolidated was verified as aligned in the earlier BRSR review. Standalone kept as the alternative perimeter.",
+  "notes": "Consolidated P&L and balance sheet agree across three sources (results release, NSE iXBRL, financial statements). The iXBRL and financial statements show borrowings including lease liabilities (73,384.52 non-current, 21,416.53 current); the results release splits them (68,551.81 + 4,832.71 and 20,412.00 + 1,004.53, both sums exact), so borrowings here exclude leases: 88,963.81. Company-reported SEBI ratios use different definitions from this model, so they were checked on the company's own basis: debt-equity = net debt / average equity (consolidated 82,711 / 91,893 = 0.900 vs reported 0.90; standalone 59,079 / 133,981 = 0.441 vs reported 0.44), and current ratio excludes current maturities of borrowings and leases (reported 0.90 consolidated, 0.69 standalone; the model's plain current ratio is lower: 0.79 consolidated, 0.62 standalone). Operating profit excludes other income and the exceptional item. Exceptional items were a net LOSS (consolidated Rs 854.64 crore, mainly employee separation compensation; standalone Rs 902.04 crore), so exceptional_posttax is 0 and the loss stays inside profit. Consolidated net profit is total profit for the period incl. associates/JV and non-controlling interest (3,173.78); profit attributable to owners is 3,420.51. PBT is before the Rs 190.81 crore share of associates/JV. Standalone other equity (FY24 and FY25) is restated for the new FVOCI policy on investments in subsidiaries (about Rs 24,870 crore OCI loss in FY25), which lowers standalone equity; the standalone balance sheet text was OCR-garbled but every subtotal reconciles.",
+  "standalone": {
+   "sales": 132516.66,
+   "op_profit": 27865.49,
+   "other_income": 2246.9,
+   "interest": 4238.35,
+   "depreciation": 6253.16,
+   "pbt": 18718.84,
+   "net_profit": 13969.7,
+   "exceptional_posttax": 0,
+   "equity_capital": 1248.6,
+   "reserves": 125483.34,
+   "borrowings": 59681.42,
+   "current_assets": 33702.9,
+   "current_liabilities": 54482.92,
+   "total_assets": 254132.74,
+   "total_assets_prev": 247926.35
+  },
+  "consolidated": {
+   "sales": 218542.51,
+   "op_profit": 25298.45,
+   "other_income": 1540.53,
+   "interest": 7340.95,
+   "depreciation": 10421.33,
+   "pbt": 8222.06,
+   "net_profit": 3173.78,
+   "exceptional_posttax": 0,
+   "equity_capital": 1247.44,
+   "reserves": 89922.19,
+   "borrowings": 88963.81,
+   "current_assets": 68391.54,
+   "current_liabilities": 86093.55,
+   "total_assets": 279394.8,
+   "total_assets_prev": 273423.5
+  },
+  "company_reported_ratios_own_definitions": {
+   "consolidated": {
+    "debt_equity_net_debt_avg_equity": 0.9,
+    "interest_service_coverage": 3.12,
+    "current_ratio_ex_current_maturities": 0.9
+   },
+   "standalone": {
+    "debt_equity_net_debt_avg_equity": 0.44,
+    "interest_service_coverage": 9.94,
+    "current_ratio_ex_current_maturities": 0.69
+   }
+  }
  }
 }

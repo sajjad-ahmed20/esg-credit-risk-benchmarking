@@ -1,10 +1,10 @@
-,Base,No current ratio,Bands 10% stricter,Bands 10% looser,ICR incl. other income,Stress: NTPC/POWERGRID interest +25%,"Alternative perimeter (ONGC, NTPC, ITC, POWERGRID, TATAMOT, HUL)",Base (rank),No current ratio (rank),Bands 10% stricter (rank),Bands 10% looser (rank),ICR incl. other income (rank),Stress: NTPC/POWERGRID interest +25% (rank),"Alternative perimeter (ONGC, NTPC, ITC, POWERGRID, TATAMOT, HUL) (rank)",MC median rank,MC rank 5th pct,MC rank 95th pct,P(top 3)
-TATAMOT,62.6,77.8,57.1,68.6,69.2,62.6,70.6,6,6,6,6,6,6,5,6.0,5.0,9.0,0.01
-TATASTEEL,29.2,25.7,21.1,39.2,29.5,29.2,29.2,9,9,9,9,9,9,9,9.0,8.0,9.0,0.0
-ONGC,100.0,100.0,100.0,100.0,100.0,100.0,55.9,1,1,1,1,1,1,6,1.0,1.0,1.0,1.0
-NTPC,56.8,56.1,46.8,66.8,59.1,53.7,54.3,8,8,8,7,7,8,8,7.0,6.0,8.0,0.0
-POWERGRID,57.5,66.4,49.5,65.5,58.6,54.1,54.8,7,7,7,8,8,7,7,7.0,5.0,8.0,0.0
+,Base,No current ratio,Bands 10% stricter,Bands 10% looser,ICR incl. other income,Stress: NTPC/POWERGRID interest +25%,"Alternative perimeter (ONGC, NTPC, ITC, POWERGRID, TATAMOT, HUL, NESTLEIND, BRITANNIA, TATASTEEL)",Base (rank),No current ratio (rank),Bands 10% stricter (rank),Bands 10% looser (rank),ICR incl. other income (rank),Stress: NTPC/POWERGRID interest +25% (rank),"Alternative perimeter (ONGC, NTPC, ITC, POWERGRID, TATAMOT, HUL, NESTLEIND, BRITANNIA, TATASTEEL) (rank)",MC median rank,MC rank 5th pct,MC rank 95th pct,P(top 3)
+TATAMOT,62.6,77.8,57.1,68.6,69.2,62.6,70.6,6,6,6,6,6,6,5,6.0,5.0,8.0,0.0
+TATASTEEL,28.2,27.1,20.1,38.2,28.5,28.2,63.4,9,9,9,9,9,9,6,9.0,9.0,9.0,0.0
+ONGC,100.0,100.0,100.0,100.0,100.0,100.0,55.9,1,1,1,1,1,1,7,1.0,1.0,1.0,1.0
+NTPC,56.8,56.1,46.8,66.8,59.1,53.7,54.3,8,8,8,7,7,8,9,7.0,6.0,8.0,0.0
+POWERGRID,57.5,66.4,49.5,65.5,58.6,54.1,54.8,7,7,7,8,8,7,8,7.0,5.0,8.0,0.0
 ITC,100.0,100.0,100.0,100.0,100.0,100.0,100.0,1,1,1,1,1,1,1,2.0,2.0,2.0,1.0
-HUL,89.0,86.2,85.0,92.9,89.0,89.0,88.7,3,4,3,3,3,3,2,3.0,3.0,6.0,0.62
-NESTLEIND,84.0,92.2,78.0,90.0,84.0,84.0,84.0,4,3,4,4,4,4,3,4.0,3.0,5.0,0.21
-BRITANNIA,83.5,82.7,76.2,89.5,83.5,83.5,83.5,5,5,5,5,5,5,4,4.0,3.0,6.0,0.16
+HUL,89.0,86.2,85.0,92.9,89.0,89.0,88.7,4,4,3,4,4,4,3,4.0,3.0,6.0,0.44
+NESTLEIND,89.6,95.4,83.6,95.2,89.6,89.6,89.5,3,3,4,3,3,3,2,4.0,3.0,5.0,0.37
+BRITANNIA,86.3,82.9,81.2,90.3,86.3,86.3,85.6,5,5,5,5,5,5,4,4.0,3.0,6.0,0.19

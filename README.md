@@ -2,7 +2,7 @@
 
 Scores listed companies the way a lender would: **ESG disclosure quality** (SEBI BRSR, FY2024-25), **financial health** (sector-relative), and, in progress, **climate risk** (TCFD), then combines them into a composite credit-ESG score.
 
-> Status: independent research, ongoing. All 9 companies are scored on the same 39-indicator ESG template; financials are loaded from audited results for 6 so far (Nestle, Britannia and Tata Steel next).
+> Status: independent research, ongoing. All 9 companies are scored on the same 39-indicator ESG template; financials for all 9 are loaded from audited results filings.
 
 ## Companies
 NTPC, POWERGRID, ONGC, ITC, HUL, Nestle India, Britannia, Tata Steel, Tata Motors.
@@ -18,7 +18,7 @@ NTPC, POWERGRID, ONGC, ITC, HUL, Nestle India, Britannia, Tata Steel, Tata Motor
 Robustness: scenario tests and a 5,000-draw Dirichlet Monte Carlo over weights.
 
 ## Early finding
-ESG disclosure quality varies little across the companies (Core ESG 69.9-76.9) while financial health varies widely (29-100); the two are only weakly related (Spearman -0.18, n=9, not significant). Disclosure scores alone do not separate credit strength.
+ESG disclosure quality varies little across the companies (Core ESG 69.9-76.9) while financial health varies widely (28-100); the two are only weakly related (Spearman -0.21, n=9, not significant). Disclosure scores alone do not separate credit strength.
 
 ## Repo layout
 - `BRSR_Extraction_Template.xlsx` - indicator-level extraction and live scoring formulas
@@ -41,5 +41,7 @@ Notebooks open in Google Colab; upload the workbooks when prompted.
 ## Limitations
 - Small sample (9 companies), so sector bands are fixed Good/Poor ranges, not peer quartiles.
 - Tata Motors' BRSR covers standalone TML, Commercial Vehicle business only (JLR excluded). The financial model uses standalone figures as originally reported for FY25; BRSR turnover (Rs 68,023 crore) is within about 2% of model sales (Rs 69,419 crore), but the model's source also includes the Tata Cummins joint operation that the BRSR excludes, so the perimeters are close, not identical.
-- Some current-ratio values are proxies from Screener data until the filing figures are loaded.
+- Perimeter matters. Each company is scored on the perimeter its BRSR uses, and the other is kept as a sensitivity: ONGC moves from 100 (standalone) to 55.9 (consolidated) and Tata Steel from 28.2 (consolidated) to 63.4 (standalone). Rankings of those two should be read with that range.
+- Company-reported SEBI ratios use their own definitions (for example Tata Steel's net-debt/average-equity D/E), so they are used as a cross-check on that basis, not compared directly to the model's gross-debt ratios.
+- Nestle India's prior-year total assets (used only in average assets for ROA) is a Screener consolidated figure, and its exceptional gain is not described in the filing summary.
 - BRSR PDFs are not included; they are public on company and exchange sites.
