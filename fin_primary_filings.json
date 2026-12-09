@@ -1,0 +1,283 @@
+{
+ "NTPC": {
+  "name": "NTPC Limited",
+  "basis_for_scoring": "standalone",
+  "source": "NTPC audited financial results FY2025 (24 May 2025): https://ntpc.co.in/sites/default/files/financial_returns/2025/NTPCAFRFY25.pdf",
+  "brsr_boundary": "Standalone (Section A Q13 of the FY2024-25 BRSR)",
+  "standalone": {
+   "sales": 170037.37,
+   "op_profit": 45373.16,
+   "other_income": 4376.12,
+   "interest": 11057.04,
+   "depreciation": 15055.84,
+   "pbt": 23636.4,
+   "net_profit": 19649.41,
+   "equity_capital": 9696.67,
+   "reserves": 151943.88,
+   "borrowings": 185243.57,
+   "current_assets": 76146.97,
+   "current_liabilities": 79461.4,
+   "total_assets": 407917.66,
+   "total_assets_prev": 393294.53,
+   "reported_ratios": {
+    "debt_equity": 1.15,
+    "interest_service_coverage": 4.14,
+    "current_ratio": 0.96
+   }
+  },
+  "consolidated": {
+   "sales": 188138.06,
+   "op_profit": 54127.57,
+   "other_income": 2724.39,
+   "interest": 13168.07,
+   "depreciation": 17401.19,
+   "pbt": 28496.41,
+   "net_profit": 23953.15,
+   "equity_capital": 9696.67,
+   "reserves": 174374.49,
+   "borrowings": 247575.12,
+   "current_assets": 92891.64,
+   "current_liabilities": 101073.16,
+   "total_assets": 524164.59,
+   "total_assets_prev": 480196.57,
+   "reported_ratios": {
+    "debt_equity": 1.34,
+    "interest_service_coverage": 4.14,
+    "current_ratio": 0.92
+   }
+  }
+ },
+ "ITC": {
+  "name": "ITC",
+  "display_name": "ITC (standalone, continuing operations)",
+  "basis_for_scoring": "standalone",
+  "source": "ITC audited results FY2025 (22 May 2025): https://itcportal.com/content/dam/itc-corporate/stock-exchange-/2025/lodr-22may25d.pdf",
+  "brsr_boundary": "not confirmed in the BRSR pages held (they refer to 'the Company', excluding Hotels); scores are identical on either perimeter",
+  "notes": "Continuing operations only: the Hotels Business demerged on 1 Jan 2025 is reported as discontinued. Net profit adjusted for a Rs 528 Cr exceptional fair-value gain (about Rs 400 Cr post-tax at the 24.3% effective rate). Prior-year total assets still include Hotels, which slightly flatters the ROA denominator.",
+  "standalone": {
+   "sales": 74236.07,
+   "op_profit": 24024.83,
+   "other_income": 3454.31,
+   "interest": 36.35,
+   "depreciation": 1441.93,
+   "pbt": 26528.82,
+   "net_profit": 20091.85,
+   "exceptional_posttax": 399.9,
+   "equity_capital": 1251.41,
+   "reserves": 66648.73,
+   "borrowings": 1.76,
+   "current_assets": 39755.94,
+   "current_liabilities": 13122.14,
+   "total_assets": 84009.2,
+   "total_assets_prev": 87327.6
+  },
+  "consolidated": {
+   "sales": 81612.78,
+   "op_profit": 25978.21,
+   "other_income": 2529.69,
+   "interest": 45.06,
+   "depreciation": 1646.32,
+   "pbt": 26926.94,
+   "net_profit": 20036.47,
+   "exceptional_posttax": 0,
+   "equity_capital": 1251.41,
+   "reserves": 68778.64,
+   "borrowings": 91.26,
+   "current_assets": 43893.28,
+   "current_liabilities": 14334.11,
+   "total_assets": 88090.68,
+   "total_assets_prev": 91826.16
+  }
+ },
+ "POWERGRID": {
+  "name": "POWERGRID",
+  "basis_for_scoring": "consolidated",
+  "source": "POWERGRID audited results FY2025 (19 May 2025): https://www.powergrid.in/sites/default/files/annual-results/BSENSEOutcomedt19052025.PDF",
+  "brsr_boundary": "consolidated (wholly-owned subsidiaries), verified in the FY2024-25 BRSR",
+  "notes": "Interest cover uses reported finance costs; the company may capitalise some interest during construction, which would flatter coverage.",
+  "standalone": {
+   "sales": 41431.49,
+   "op_profit": 35276.53,
+   "other_income": 4893.83,
+   "interest": 9479.32,
+   "depreciation": 12352.23,
+   "pbt": 18338.81,
+   "net_profit": 15353.57,
+   "equity_capital": 9300.6,
+   "reserves": 82915.05,
+   "borrowings": 130964.96,
+   "current_assets": 24932.88,
+   "current_liabilities": 33505.22,
+   "total_assets": 257869.67,
+   "total_assets_prev": 245421.41,
+   "reported_ratios": {
+    "debt_equity": 1.42,
+    "interest_service_coverage": 3.94,
+    "current_ratio": 0.74
+   }
+  },
+  "consolidated": {
+   "sales": 45792.32,
+   "op_profit": 39065.37,
+   "other_income": 1667.06,
+   "interest": 8700.13,
+   "depreciation": 12904.15,
+   "pbt": 19017.89,
+   "net_profit": 15521.44,
+   "equity_capital": 9300.6,
+   "reserves": 83362.21,
+   "borrowings": 130964.96,
+   "current_assets": 29499.26,
+   "current_liabilities": 40245.12,
+   "total_assets": 266107.19,
+   "total_assets_prev": 250890.52,
+   "reported_ratios": {
+    "debt_equity": 1.41,
+    "interest_service_coverage": 4.28,
+    "current_ratio": 0.73
+   }
+  }
+ },
+ "TATAMOT": {
+  "name": "Tata Motors",
+  "display_name": "Tata Motors (standalone, as originally reported FY25)",
+  "basis_for_scoring": "standalone",
+  "source": "Tata Motors audited results FY2025 as originally reported (13 May 2025): https://cv.tatamotors.com/assets/cv/files/investors/2025/05/nsebseletterfinal.pdf",
+  "brsr_boundary": "standalone TML, inferred from the BRSR Core assurance statement ('covering TML'; wider group only under GRI) - Section A not seen",
+  "notes": "Pre-demerger Tata Motors Ltd including its proportionate share of the Tata Cummins joint operation. Consolidated (incl. JLR) is kept as the alternative perimeter, using continuing operations only: the Rs 4,871 Cr gain on the Tata Motors Finance merger (discontinued operations) is excluded from net profit.",
+  "standalone": {
+   "sales": 69419,
+   "op_profit": 8082,
+   "other_income": 2796,
+   "interest": 1122,
+   "depreciation": 2008,
+   "pbt": 7352,
+   "net_profit": 5452,
+   "equity_capital": 736,
+   "reserves": 32706,
+   "borrowings": 8608,
+   "current_assets": 14900,
+   "current_liabilities": 24424,
+   "total_assets": 65420,
+   "total_assets_prev": 66084,
+   "reported_ratios": {
+    "debt_equity": 0.26,
+    "interest_service_coverage": 9.65,
+    "current_ratio": 0.61
+   }
+  },
+  "consolidated": {
+   "sales": 439695,
+   "op_profit": 55132,
+   "other_income": 6244,
+   "interest": 5083,
+   "depreciation": 23256,
+   "pbt": 33780,
+   "net_profit": 23278,
+   "equity_capital": 736,
+   "reserves": 115408,
+   "borrowings": 62499,
+   "current_assets": 159811,
+   "current_liabilities": 166684,
+   "total_assets": 378642,
+   "total_assets_prev": 370664,
+   "reported_ratios": {
+    "debt_equity": 0.54,
+    "interest_service_coverage": 6.54,
+    "current_ratio": 0.96
+   }
+  }
+ },
+ "ONGC": {
+  "name": "ONGC",
+  "display_name": "ONGC (standalone)",
+  "basis_for_scoring": "standalone",
+  "source": "ONGC audited results FY2025 (21 May 2025): https://nsearchives.nseindia.com/corporate/ONGC_21052025214648_OutcomeBM21052025.pdf",
+  "brsr_boundary": "standalone (the FY2024-25 BRSR states 'Standalone ONGC' for production and revenue)",
+  "notes": "Borrowings exclude lease liabilities (as for the other filing-based entries); the earlier Screener figure included about Rs 29,439 Cr of leases. Interest cover uses total finance costs including lease interest, so it is more conservative than the company's own ISCR. Standalone leaves out the group's refining debt: ONGC extended up to Rs 20,000 Cr of guarantee support to subsidiary OPaL in May 2025 and invested Rs 22,965 Cr in subsidiaries in FY25 - group exposure is a qualitative flag, not in the score.",
+  "standalone": {
+   "sales": 137846.29,
+   "op_profit": 65236.78,
+   "other_income": 10479.44,
+   "interest": 4603.97,
+   "depreciation": 24352.44,
+   "pbt": 46759.81,
+   "net_profit": 35610.32,
+   "equity_capital": 6290.14,
+   "reserves": 309993.44,
+   "borrowings": 8407.68,
+   "current_assets": 52961.52,
+   "current_liabilities": 37872.9,
+   "total_assets": 451652.76,
+   "total_assets_prev": 446020.9,
+   "reported_ratios": {
+    "debt_equity": 0.03,
+    "interest_service_coverage": 222.33,
+    "current_ratio": 1.4
+   }
+  },
+  "consolidated": {
+   "sales": 663262.31,
+   "op_profit": 88860.71,
+   "other_income": 12393.57,
+   "interest": 14534.95,
+   "depreciation": 35205.97,
+   "pbt": 52397.86,
+   "net_profit": 38328.59,
+   "equity_capital": 6290.14,
+   "reserves": 337150.34,
+   "borrowings": 153555.91,
+   "current_assets": 134783.43,
+   "current_liabilities": 166842.01,
+   "total_assets": 758723.11,
+   "total_assets_prev": 741997.94,
+   "reported_ratios": {
+    "debt_equity": 0.41,
+    "interest_service_coverage": 7.22,
+    "current_ratio": 0.81
+   }
+  }
+ },
+ "HUL": {
+  "name": "Hindustan Unilever",
+  "display_name": "HUL (consolidated, as originally reported FY25)",
+  "basis_for_scoring": "consolidated",
+  "source": "HUL audited results FY2025 as originally reported (24 Apr 2025): https://hul.co.in/files/hul-mq25-results.pdf",
+  "brsr_boundary": "not confirmed in the BRSR pages held; scores are essentially identical on either perimeter (88.7 vs 89.0)",
+  "notes": "As originally reported, before the ice-cream demerger: Screener's HUL page now restates FY25 to exclude ice cream (sales 61,328 vs 63,121 reported), which is why the earlier Screener-based figures differed. EBITDA matches the company's own reported EBITDA (14,851 consolidated, 14,289 standalone). Net profit adjusted for an exceptional credit (pre-tax Rs 305 Cr consolidated, mainly the gain on sale of the water purification business). Borrowings are essentially nil (a Rs 1 Cr bank overdraft); finance costs are mostly lease interest, and lease liabilities are excluded from borrowings.",
+  "standalone": {
+   "sales": 61469,
+   "op_profit": 14289,
+   "other_income": 1177,
+   "interest": 364,
+   "depreciation": 1224,
+   "pbt": 14300,
+   "net_profit": 10644,
+   "exceptional_posttax": 314.1,
+   "equity_capital": 235,
+   "reserves": 48918,
+   "borrowings": 0,
+   "current_assets": 20899,
+   "current_liabilities": 15672,
+   "total_assets": 78313,
+   "total_assets_prev": 77076
+  },
+  "consolidated": {
+   "sales": 63121,
+   "op_profit": 14851,
+   "other_income": 1017,
+   "interest": 395,
+   "depreciation": 1355,
+   "pbt": 14415,
+   "net_profit": 10671,
+   "exceptional_posttax": 225.8,
+   "equity_capital": 235,
+   "reserves": 49167,
+   "borrowings": 1,
+   "current_assets": 22051,
+   "current_liabilities": 16537,
+   "total_assets": 79880,
+   "total_assets_prev": 78499
+  }
+ }
+}

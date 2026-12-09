@@ -1,0 +1,10 @@
+Company_ID,Company_Name,Sector,Debt_to_Equity_score,Interest_Coverage_score,EBITDA_Margin_score,ROA_score,Current_Ratio_score,Financial_Health_Score,Rank
+TATAMOT,"Tata Motors (standalone, as originally reported FY25)",Manufacturing,100.0,60.2,51.1,100.0,1.7,62.6,6
+TATASTEEL,Tata Steel,Manufacturing,41.8,8.1,50.6,2.4,42.9,29.2,9
+ONGC,ONGC (standalone),Energy,100.0,100.0,100.0,100.0,100.0,100.0,1
+NTPC,NTPC Limited (standalone),Energy,56.9,35.5,66.7,65.1,59.7,56.8,8
+POWERGRID,POWERGRID,Energy,39.1,43.1,100.0,83.4,22.2,57.5,7
+ITC,"ITC (standalone, continuing operations)",FMCG,100.0,100.0,100.0,100.0,100.0,100.0,1
+HUL,"HUL (consolidated, as originally reported FY25)",FMCG,100.0,100.0,90.2,54.6,100.0,89.0,3
+NESTLEIND,Nestle India,FMCG,78.8,100.0,90.0,100.0,51.4,84.0,4
+BRITANNIA,Britannia Industries,FMCG,79.3,100.0,51.3,100.0,86.8,83.5,5

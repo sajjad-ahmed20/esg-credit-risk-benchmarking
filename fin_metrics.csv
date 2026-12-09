@@ -1,0 +1,10 @@
+Company_ID,Company_Name,Sector,Debt_to_Equity,Interest_Coverage,EBITDA_Margin,ROA,Current_Ratio,Current_Ratio_Basis
+TATAMOT,"Tata Motors (standalone, as originally reported FY25)",Manufacturing,0.2574,5.4135,0.1164,0.0829,0.6101,Filing
+TATASTEEL,Tata Steel,Manufacturing,1.0398,2.0266,0.1158,0.0117,0.8574,Proxy
+ONGC,ONGC (standalone),Energy,0.0266,8.8802,0.4733,0.0793,1.3984,Filing
+NTPC,NTPC Limited (standalone),Energy,1.146,2.7419,0.2668,0.049,0.9583,Filing
+POWERGRID,POWERGRID,Energy,1.4133,3.007,0.8531,0.06,0.733,Filing
+ITC,"ITC (standalone, continuing operations)",FMCG,0.0,621.2627,0.3236,0.2299,3.0297,Filing
+HUL,"HUL (consolidated, as originally reported FY25)",FMCG,0.0,34.1671,0.2353,0.1319,1.3334,Filing
+NESTLEIND,Nestle India,FMCG,0.291,30.9338,0.235,0.2824,0.7087,Proxy
+BRITANNIA,Britannia Industries,FMCG,0.2863,20.5971,0.177,0.2432,0.9206,Proxy
