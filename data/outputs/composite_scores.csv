@@ -1,0 +1,10 @@
+Company_ID,Company_Name,Sector,Fin,Fin_alt,ESG,Clim,Transition_score,Physical_score,Composite,Composite_alt,Comp_low,Comp_high,Rank,Rank_alt,Sector_Risk_Flag,MC_score_p5,MC_score_p50,MC_score_p95,MC_rank_p5,MC_rank_median,MC_rank_p95,P_top3,P_bottom3
+ITC,"ITC (standalone, continuing operations)",FMCG,100.0,100.0,72.4,49.5,57.5,37.5,79.095,79.095,79.095,79.095,1,1,High | Climate: Elevated,71.583,79.205,86.126,1.0,1.0,3.0,0.976,0.0
+HUL,"HUL (consolidated, as originally reported FY25)",FMCG,89.0,88.7,76.9,60.0,75.0,37.5,78.12,77.985,77.985,78.12,2,2,None,73.709,78.182,81.912,1.0,2.0,3.0,0.994,0.0
+NESTLEIND,"Nestle India (standalone, FY25 audited)",FMCG,89.6,89.5,73.5,60.0,75.0,37.5,77.37,77.325,77.325,77.37,3,3,Watch,72.952,77.412,81.466,2.0,3.0,4.0,0.768,0.0
+ONGC,ONGC (standalone),Energy,100.0,55.9,69.9,44.75,41.25,50.0,77.158,57.312,57.312,77.158,4,7,Climate: Elevated,54.664,62.94,83.404,2.0,7.0,8.0,0.237,0.501
+BRITANNIA,"Britannia (consolidated, FY25 audited)",FMCG,86.3,85.6,70.0,60.0,75.0,37.5,74.835,74.52,74.52,74.835,5,4,Watch,70.782,74.688,78.441,4.0,4.0,5.0,0.024,0.0
+POWERGRID,POWERGRID,Energy,57.5,54.8,73.4,65.25,83.75,37.5,64.207,62.992,62.992,64.207,6,6,None,60.732,63.606,66.317,6.0,6.0,7.0,0.0,0.248
+TATAMOT,"Tata Motors (standalone, as originally reported FY25)",Manufacturing,62.6,70.6,73.0,55.75,51.25,62.5,64.007,67.608,64.007,67.608,7,5,None,62.166,65.701,69.459,5.0,6.0,7.0,0.0,0.267
+NTPC,NTPC Limited (standalone),Energy,56.8,54.3,75.2,14.75,16.25,12.5,51.808,50.682,50.682,51.808,8,9,Climate: High,42.611,51.435,58.949,8.0,8.0,9.0,0.0,1.0
+TATASTEEL,"Tata Steel (consolidated, FY25 audited)",Manufacturing,28.2,63.4,70.9,24.5,7.5,50.0,40.085,55.925,40.085,55.925,9,8,Climate: High,34.575,48.24,60.866,7.0,8.5,9.0,0.0,0.984
