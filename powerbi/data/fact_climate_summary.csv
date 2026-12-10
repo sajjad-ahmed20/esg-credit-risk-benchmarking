@@ -1,0 +1,10 @@
+Company_ID,Transition_score,Physical_score,Climate_Risk_Score,Rank,Tied_with_others
+POWERGRID,83.75,37.5,65.25,1,False
+HUL,75.0,37.5,60.0,2,True
+NESTLEIND,75.0,37.5,60.0,2,True
+BRITANNIA,75.0,37.5,60.0,2,True
+TATAMOT,51.25,62.5,55.75,5,False
+ITC,57.5,37.5,49.5,6,False
+ONGC,41.25,50.0,44.75,7,False
+TATASTEEL,7.5,50.0,24.5,8,False
+NTPC,16.25,12.5,14.75,9,False

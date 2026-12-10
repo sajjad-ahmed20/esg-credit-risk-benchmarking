@@ -20,6 +20,9 @@ Robustness: scenario tests and a 5,000-draw Dirichlet Monte Carlo over weights.
 ## Early finding
 ESG disclosure quality varies little across the companies (Core ESG 69.9-76.9) while financial health varies widely (28-100); the two are only weakly related (Spearman -0.21, n=9, not significant). Disclosure scores alone do not separate credit strength.
 
+## Dashboard
+`powerbi/` holds the tables, the DAX for the weight sliders and the page-by-page spec. The Power BI file itself is built in Power BI Desktop from these; it is not in the repo yet.
+
 ## Composite result
 | Rank | Company | Composite | If alternative perimeter |
 |---|---|---|---|
@@ -46,7 +49,8 @@ data/inputs/ fin_primary_filings.json (audited-filing figures), fin_raw_screener
              climate_sector_matrix.csv (ratings + evidence), climate_company_map.csv (adjustments), fin_queue.json
 data/outputs/ esg_*.csv, fin_*.csv, climate_*.csv (generated results)
 figures/     charts
-tools/       apply_primary_filings.py (repeatable filing load)
+powerbi/     data/ (tidy tables for Power BI), DAX_measures.md, DASHBOARD_SPEC.md
+tools/       apply_primary_filings.py (repeatable filing load), build_powerbi_tables.py (regenerates powerbi/data)
 docs/        RUNBOOK_financial_filings.md, fin_run_log.md
 ```
 
@@ -59,6 +63,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/ESG_Engine_Step1.i
 jupyter nbconvert --to notebook --execute --inplace notebooks/Financial_Engine_Step2.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/Climate_Engine_Step3.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/Composite_Engine_Step4.ipynb
+python3 tools/build_powerbi_tables.py      # refresh powerbi/data
 ```
 If the filings script rewrites `models/Financial_Health_Model.xlsx`, recalculate it (open and save in Excel or LibreOffice) before running the financial notebook, which checks Python against the workbook's cached values.
 
