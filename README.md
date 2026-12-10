@@ -24,23 +24,27 @@ ESG disclosure quality varies little across the companies (Core ESG 69.9-76.9) w
 NTPC (14.7) and Tata Steel (24.5) are the highest climate risk and stay in the bottom two across every weight scenario and 5,000 random weight draws (rank 8-9). POWERGRID scores best (65.2), then the three FMCG names at 60.0 each. Tata Motors, ONGC and ITC sit in between and their order moves with the weights. Ratings are mostly analyst judgement (the evidence type is flagged per row); only the power-sector physical risk, the CBAM and the CCTS coverage points are tied to fetched sources.
 
 ## Repo layout
-- `BRSR_Extraction_Template.xlsx` - indicator-level extraction and live scoring formulas
-- `ESG_Engine_Step1.ipynb` - validates, scores and exports ESG results (Colab)
-- `Financial_Health_Model.xlsx`, `Financial_Engine_Step2.ipynb` - financial scoring and robustness
-- `fin_primary_filings.json` - figures taken from audited results filings
-- `fin_raw_screener.json` - original Screener.in data (reference only)
-- `tools/apply_primary_filings.py`, `tools/RUNBOOK_financial_filings.md` - repeatable filing-load process
-- `Climate_Engine_Step3.ipynb`, `Climate_Risk_Model.xlsx`, `climate_*.csv` - climate engine, live-formula workbook, sector matrix with evidence, sensitivity
-- `fin_queue.json`, `fin_run_log.md` - what is loaded and what is next
-- `esg_*.csv`, `fin_*.csv` - outputs; `figures/` - charts
+```
+notebooks/   ESG_Engine_Step1, Financial_Engine_Step2, Climate_Engine_Step3 (run in this order)
+models/      BRSR_Extraction_Template.xlsx, Financial_Health_Model.xlsx, Climate_Risk_Model.xlsx (live formulas)
+data/inputs/ fin_primary_filings.json (audited-filing figures), fin_raw_screener.json (reference only),
+             climate_sector_matrix.csv (ratings + evidence), climate_company_map.csv (adjustments), fin_queue.json
+data/outputs/ esg_*.csv, fin_*.csv, climate_*.csv (generated results)
+figures/     charts
+tools/       apply_primary_filings.py (repeatable filing load)
+docs/        RUNBOOK_financial_filings.md, fin_run_log.md
+```
 
 ## Run
-Run from the repo root (scripts read files from the working folder).
+All paths are relative to the repo root, so run everything from there (in Colab: clone the repo, then `%cd` into it).
 ```
-pip install pandas openpyxl matplotlib
-python3 tools/apply_primary_filings.py
+pip install pandas openpyxl matplotlib scipy jupyter
+python3 tools/apply_primary_filings.py     # only after changing data/inputs/fin_primary_filings.json
+jupyter nbconvert --to notebook --execute --inplace notebooks/ESG_Engine_Step1.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/Financial_Engine_Step2.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/Climate_Engine_Step3.ipynb
 ```
-Notebooks open in Google Colab; upload the workbooks when prompted.
+If the filings script rewrites `models/Financial_Health_Model.xlsx`, recalculate it (open and save in Excel or LibreOffice) before running the financial notebook, which checks Python against the workbook's cached values.
 
 ## Limitations
 - Small sample (9 companies), so sector bands are fixed Good/Poor ranges, not peer quartiles.

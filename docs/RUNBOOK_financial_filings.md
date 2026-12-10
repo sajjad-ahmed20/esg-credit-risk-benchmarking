@@ -1,7 +1,7 @@
 # Runbook: load one company's audited financials (one company per run)
 
 Project: NIFTY50 ESG Credit Risk Dashboard - Financial Health engine.
-Read `fin_queue.json`, take the first company with status "todo", do the steps below, then STOP after that one company.
+Read `data/inputs/fin_queue.json`, take the first company with status "todo", do the steps below, then STOP after that one company.
 
 ## Steps
 1. Find the company's audited FY2025 results (year ended 31 Mar 2025): the board-outcome / results PDF on the company's own site or NSE. It contains the Statement of Assets and Liabilities (current assets and current liabilities) and, for companies with listed debt, the SEBI ratio table (D/E, current ratio, interest service coverage). Use web_search first; web_fetch only accepts URLs that appeared in a search result. BSE blocks fetches - use the company site, NSE, or a Business Standard mirror.
@@ -14,13 +14,13 @@ Read `fin_queue.json`, take the first company with status "todo", do the steps b
    - exceptional_posttax = post-tax one-off GAINS left inside continuing profit (0 if none)
    - equity_capital, reserves (other equity; owners' share), borrowings (non-current + current borrowings, excluding lease liabilities)
    - current_assets, current_liabilities, total_assets, total_assets_prev
-4. Add the entry to `fin_primary_filings.json`, copying the structure of an existing entry (NTPC is the cleanest example): name, display_name, basis_for_scoring, source, brsr_boundary, notes, standalone{...}, consolidated{...}.
+4. Add the entry to `data/inputs/fin_primary_filings.json`, copying the structure of an existing entry (NTPC is the cleanest example): name, display_name, basis_for_scoring, source, brsr_boundary, notes, standalone{...}, consolidated{...}.
 5. QA GATE: compute debt/equity = borrowings / (equity_capital + reserves) and current ratio = current_assets / current_liabilities. If the filing reports its own ratios, they must agree within 0.03. If not, re-check the extraction before going further and do not publish.
-6. Run the pipeline in a working folder containing Financial_Health_Model.xlsx, Financial_Engine_Step2.ipynb, fin_primary_filings.json and esg_company_scores.csv:
+6. Run the pipeline in a working folder containing models/Financial_Health_Model.xlsx, notebooks/Financial_Engine_Step2.ipynb, data/inputs/fin_primary_filings.json and data/outputs/esg_company_scores.csv:
    - `python3 tools/apply_primary_filings.py`
    - recalculate the workbook (xlsx skill: scripts/recalc.py)
    - execute the notebook's code cells; the cell printing "Max difference vs workbook formulas" must show < 0.05
-7. Save outputs (workbook, notebook, fin_metrics.csv, fin_scores.csv, esg_fin_interim.csv, fin_sensitivity.csv, charts, filings JSON). Set the company's status to "done" in fin_queue.json and append an entry to fin_run_log.md: date, company, perimeter and why, key ratios, source URL, QA result, score before and after.
+7. Save outputs (workbook, notebook, data/outputs/fin_metrics.csv, data/outputs/fin_scores.csv, data/outputs/esg_fin_interim.csv, data/outputs/fin_sensitivity.csv, charts, filings JSON). Set the company's status to "done" in data/inputs/fin_queue.json and append an entry to docs/fin_run_log.md: date, company, perimeter and why, key ratios, source URL, QA result, score before and after.
 
 ## Known pitfalls
 - Files in a working sandbox may not persist between sessions: save everything to the outputs folder.

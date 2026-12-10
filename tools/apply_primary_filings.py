@@ -1,7 +1,7 @@
-"""Apply fin_primary_filings.json to Financial_Health_Model.xlsx and patch Financial_Engine_Step2.ipynb.
+"""Apply data/inputs/fin_primary_filings.json to models/Financial_Health_Model.xlsx and patch notebooks/Financial_Engine_Step2.ipynb.
 
-Run from a working directory that contains Financial_Health_Model.xlsx, Financial_Engine_Step2.ipynb and
-fin_primary_filings.json. Idempotent: running it again just re-applies the data.
+Run from a working directory that contains models/Financial_Health_Model.xlsx, notebooks/Financial_Engine_Step2.ipynb and
+data/inputs/fin_primary_filings.json. Idempotent: running it again just re-applies the data.
 """
 import json
 import re
@@ -17,8 +17,8 @@ BORDER = Border(left=thin, right=thin, top=thin, bottom=thin)
 BLUE = Font(name=FONT, size=10, color="0000FF")
 BLACK = Font(name=FONT, size=10, color="000000")
 
-data = json.load(open("fin_primary_filings.json"))
-wb = openpyxl.load_workbook("Financial_Health_Model.xlsx")
+data = json.load(open("data/inputs/fin_primary_filings.json"))
+wb = openpyxl.load_workbook("models/Financial_Health_Model.xlsx")
 wi, wbn, wc, wn = wb["Inputs"], wb["Bands"], wb["Calc"], wb["Notes"]
 alt = wb["Alt_Perimeter"]
 
@@ -156,11 +156,11 @@ if not found:
     c.font, c.alignment = Font(name=FONT, size=10), Alignment(wrap_text=True, vertical="top")
     wn.row_dimensions[r].height = 44
 
-wb.save("Financial_Health_Model.xlsx")
+wb.save("models/Financial_Health_Model.xlsx")
 print("workbook updated:", applied)
 
 # ------------------------------------------------------------------ notebook patch (one-off, idempotent)
-nb = json.load(open("Financial_Engine_Step2.ipynb"))
+nb = json.load(open("notebooks/Financial_Engine_Step2.ipynb"))
 changed = 0
 for cell in nb["cells"]:
     s = "".join(cell["source"])
@@ -210,5 +210,5 @@ for cell in nb["cells"]:
     if s != o:
         cell["source"] = s.splitlines(True)
         changed += 1
-json.dump(nb, open("Financial_Engine_Step2.ipynb", "w"), indent=1)
+json.dump(nb, open("notebooks/Financial_Engine_Step2.ipynb", "w"), indent=1)
 print("notebook cells changed:", changed)
