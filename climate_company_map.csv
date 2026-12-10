@@ -1,0 +1,11 @@
+Company_ID,Group,Factor_ID,Adjustment,Rationale
+TATAMOT,AUTO_CV,CARB,0,
+TATASTEEL,STEEL_BFBOF,POL,0,Already at the cap of 5
+NTPC,POWER_THERMAL,CARB,0,
+POWERGRID,POWER_TRANSMISSION,CARB,0,
+ONGC,OILGAS_UPSTREAM,CARB,0,
+ITC,FMCG_FOOD,CARB,1,Pulp and paper plus agri-processing: Scope 1 of 1.1 million tCO2e is about 7x Nestle and 10x Britannia (BRSR P6.6)
+ITC,FMCG_FOOD,POL,1,Paper and pulp is a CCTS-notified sector (final targets notified 8 Oct 2025 per ICAP)
+HUL,FMCG_FOOD,CARB,0,
+NESTLEIND,FMCG_FOOD,CARB,0,
+BRITANNIA,FMCG_FOOD,CARB,0,

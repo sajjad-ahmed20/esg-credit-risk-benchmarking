@@ -1,0 +1,10 @@
+Company_ID,Company_Name,Sector,Group,CARB_rating,POL_rating,TECH_rating,ACUTE_rating,CHRONIC_rating,Transition_rating,Physical_rating,Climate_rating,Transition_score,Physical_score,Climate_Risk_Score,Rank,Tied_with_others,MC_score_p5,MC_score_p50,MC_score_p95,MC_rank_p5,MC_rank_p95
+POWERGRID,POWERGRID,Energy,POWER_TRANSMISSION,1.0,2.0,2.0,4.0,3.0,1.65,3.5,2.39,83.75,37.5,65.25,1,False,52.63,65.576,76.818,1.0,4.0
+HUL,"HUL (consolidated, as originally reported FY25)",FMCG,FMCG_FOOD,2.0,2.0,2.0,3.0,4.0,2.0,3.5,2.6,75.0,37.5,60.0,2,True,49.969,60.384,68.904,1.0,4.0
+NESTLEIND,"Nestle India (standalone, FY25 audited)",FMCG,FMCG_FOOD,2.0,2.0,2.0,3.0,4.0,2.0,3.5,2.6,75.0,37.5,60.0,2,True,49.969,60.384,68.904,1.0,4.0
+BRITANNIA,"Britannia (consolidated, FY25 audited)",FMCG,FMCG_FOOD,2.0,2.0,2.0,3.0,4.0,2.0,3.5,2.6,75.0,37.5,60.0,2,True,49.969,60.384,68.904,1.0,4.0
+TATAMOT,"Tata Motors (standalone, as originally reported FY25)",Manufacturing,AUTO_CV,2.0,3.0,4.0,3.0,2.0,2.95,2.5,2.77,51.25,62.5,55.75,5,False,48.179,56.059,62.536,1.0,6.0
+ITC,"ITC (standalone, continuing operations)",FMCG,FMCG_FOOD,3.0,3.0,2.0,3.0,4.0,2.7,3.5,3.02,57.5,37.5,49.5,6,False,42.903,49.514,56.183,5.0,7.0
+ONGC,ONGC (standalone),Energy,OILGAS_UPSTREAM,4.0,3.0,3.0,4.0,2.0,3.35,3.0,3.21,41.25,50.0,44.75,7,False,38.022,44.559,51.594,3.0,7.0
+TATASTEEL,"Tata Steel (consolidated, FY25 audited)",Manufacturing,STEEL_BFBOF,5.0,5.0,4.0,3.0,3.0,4.7,3.0,4.02,7.5,50.0,24.5,8,False,13.659,24.449,35.558,8.0,9.0
+NTPC,NTPC Limited (standalone),Energy,POWER_THERMAL,5.0,4.0,4.0,4.0,5.0,4.35,4.5,4.41,16.25,12.5,14.75,9,False,10.104,14.826,19.239,8.0,9.0
