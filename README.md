@@ -50,7 +50,7 @@ data/inputs/ fin_primary_filings.json (audited-filing figures), fin_raw_screener
 data/outputs/ esg_*.csv, fin_*.csv, climate_*.csv (generated results)
 figures/     charts
 powerbi/     data/ (tidy tables for Power BI), DAX_measures.md, DASHBOARD_SPEC.md
-tools/       apply_primary_filings.py (repeatable filing load), build_powerbi_tables.py (regenerates powerbi/data)
+tools/       apply_primary_filings.py (repeatable filing load), build_powerbi_tables.py (regenerates powerbi/data), build_pbip.py (generates a Power BI project folder from powerbi/data)
 docs/        RUNBOOK_financial_filings.md, fin_run_log.md
 ```
 

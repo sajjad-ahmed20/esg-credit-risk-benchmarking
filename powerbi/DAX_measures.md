@@ -26,12 +26,14 @@ Selected Perimeter = SELECTEDVALUE(fact_composite_inputs[Perimeter], "Primary")
 
 Composite Score =
 IF([Weights Valid] = 0, BLANK(),
+   VAR p  = [Selected Perimeter]
    VAR wf = [W Fin Value] / 100
    VAR we = [W ESG Value] / 100
    VAR wc = [W Climate] / 100
-   RETURN SUMX(
-       FILTER(fact_composite_inputs, fact_composite_inputs[Perimeter] = [Selected Perimeter]),
-       wf * fact_composite_inputs[Financial] + we * fact_composite_inputs[Core_ESG] + wc * fact_composite_inputs[Climate]))
+   RETURN CALCULATE(
+       SUMX(fact_composite_inputs,
+            wf * fact_composite_inputs[Financial] + we * fact_composite_inputs[Core_ESG] + wc * fact_composite_inputs[Climate]),
+       fact_composite_inputs[Perimeter] = p))
 
 Composite Rank =
 IF(ISBLANK([Composite Score]), BLANK(),
@@ -39,13 +41,15 @@ IF(ISBLANK([Composite Score]), BLANK(),
 
 Composite Primary =
 VAR wf = [W Fin Value] / 100 VAR we = [W ESG Value] / 100 VAR wc = [W Climate] / 100
-RETURN SUMX(FILTER(fact_composite_inputs, fact_composite_inputs[Perimeter] = "Primary"),
-   wf * fact_composite_inputs[Financial] + we * fact_composite_inputs[Core_ESG] + wc * fact_composite_inputs[Climate])
+RETURN CALCULATE(
+   SUMX(fact_composite_inputs, wf * fact_composite_inputs[Financial] + we * fact_composite_inputs[Core_ESG] + wc * fact_composite_inputs[Climate]),
+   fact_composite_inputs[Perimeter] = "Primary")
 
 Composite Alternative =
 VAR wf = [W Fin Value] / 100 VAR we = [W ESG Value] / 100 VAR wc = [W Climate] / 100
-RETURN SUMX(FILTER(fact_composite_inputs, fact_composite_inputs[Perimeter] = "Alternative"),
-   wf * fact_composite_inputs[Financial] + we * fact_composite_inputs[Core_ESG] + wc * fact_composite_inputs[Climate])
+RETURN CALCULATE(
+   SUMX(fact_composite_inputs, wf * fact_composite_inputs[Financial] + we * fact_composite_inputs[Core_ESG] + wc * fact_composite_inputs[Climate]),
+   fact_composite_inputs[Perimeter] = "Alternative")
 
 Perimeter Gap = ABS([Composite Primary] - [Composite Alternative])
 
