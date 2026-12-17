@@ -1,6 +1,6 @@
 # ESG-Linked Credit Risk Benchmarking (NIFTY 50, Indian large caps)
 
-Scores listed companies the way a lender would: **ESG disclosure quality** (SEBI BRSR, FY2024-25), **financial health** (sector-relative), and **climate risk** (TCFD, sector level), then combines them into a composite credit-ESG score and combines them in a composite.
+Scores listed companies the way a lender would: **ESG disclosure quality** (SEBI BRSR, FY2024-25), **financial health** (sector-relative), and **climate risk** (TCFD, sector level), then combines them into a composite credit-ESG score.
 
 > Status: independent research, ongoing. All 9 companies are scored on the same 39-indicator ESG template; financials for all 9 are loaded from audited results filings.
 
@@ -21,7 +21,7 @@ Robustness: scenario tests and a 5,000-draw Dirichlet Monte Carlo over weights.
 ESG disclosure quality varies little across the companies (Core ESG 69.9-76.9) while financial health varies widely (28-100); the two are only weakly related (Spearman -0.21, n=9, not significant). Disclosure scores alone do not separate credit strength.
 
 ## Dashboard
-`powerbi/` holds the tables, the DAX for the weight sliders and the page-by-page spec. The Power BI file itself is built in Power BI Desktop from these; it is not in the repo yet.
+`powerbi/NIFTY50_ESG_Credit_Risk/` is the finished Power BI project (PBIP, open in Power BI Desktop; see its README for the one-time data-folder setting). Five pages: Ranking (financial/ESG weight and perimeter sliders), Compare, Company drill-down, Scenarios and robustness, Method and limits. `powerbi/data/` holds the tables behind it and `powerbi/DAX_measures.md` the measures.
 
 ## Composite result
 | Rank | Company | Composite | If alternative perimeter |
@@ -50,7 +50,7 @@ data/inputs/ fin_primary_filings.json (audited-filing figures), fin_raw_screener
 data/outputs/ esg_*.csv, fin_*.csv, climate_*.csv (generated results)
 figures/     charts
 powerbi/     data/ (tidy tables for Power BI), DAX_measures.md, DASHBOARD_SPEC.md
-tools/       apply_primary_filings.py (repeatable filing load), build_powerbi_tables.py (regenerates powerbi/data), build_pbip.py (generates a Power BI project folder from powerbi/data)
+tools/       apply_primary_filings.py (repeatable filing load), build_powerbi_tables.py (regenerates powerbi/data), build_pbip.py and build_report_pages.py (generate the Power BI project and report pages)
 docs/        RUNBOOK_financial_filings.md, fin_run_log.md
 ```
 
