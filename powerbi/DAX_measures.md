@@ -37,7 +37,7 @@ IF([Weights Valid] = 0, BLANK(),
 
 Composite Rank =
 IF(ISBLANK([Composite Score]), BLANK(),
-   RANKX(ALLSELECTED(dim_company[Company_ID]), [Composite Score], , DESC, Skip))
+   RANKX(ALL(dim_company), [Composite Score], , DESC, Skip))
 
 Composite Primary =
 VAR wf = [W Fin Value] / 100 VAR we = [W ESG Value] / 100 VAR wc = [W Climate] / 100
@@ -62,3 +62,27 @@ Perimeter Note = IF([Perimeter Gap] >= 5, "Perimeter-sensitive: " & FORMAT([Comp
 2. Perimeter = Alternative: values must equal `Composite_alt` (ONGC 57.3, Tata Steel 55.9).
 3. Drag `W Fin` to 100 and `W ESG` to 0: the order must equal the financial ranking (ITC and ONGC tied at the top).
 4. Drag `W Fin` + `W ESG` above 100: the visuals must go blank, not show negative climate weights.
+
+---
+
+## Helper measures used by the finished report (added in the build)
+
+Pattern note: a measure inside a `CALCULATE` filter is evaluated in the outer context and fails
+with a PLACEHOLDER error, so the perimeter is first stored in a `VAR p`.
+
+```dax
+Financial Score  = VAR p = [Selected Perimeter] RETURN CALCULATE(SUM(fact_composite_inputs[Financial]), fact_composite_inputs[Perimeter] = p)
+Core ESG Score   = VAR p = [Selected Perimeter] RETURN CALCULATE(SUM(fact_composite_inputs[Core_ESG]), fact_composite_inputs[Perimeter] = p)
+Climate Score    = VAR p = [Selected Perimeter] RETURN CALCULATE(SUM(fact_composite_inputs[Climate]), fact_composite_inputs[Perimeter] = p)
+
+Scenario Rank =
+    VAR p = SELECTEDVALUE(fact_scenarios[Perimeter], "Primary")
+    RETURN IF(ISINSCOPE(dim_company[Short_Name]) && ISINSCOPE(fact_scenarios[Scenario]),
+              CALCULATE(SUM(fact_scenarios[Rank]), fact_scenarios[Perimeter] = p))
+
+Ratio Score  = IF(ISINSCOPE(dim_company[Short_Name]) && ISINSCOPE(fact_fin_ratios[Metric]), SUM(fact_fin_ratios[Score]))
+Pillar Core  = IF(ISINSCOPE(dim_company[Short_Name]) && ISINSCOPE(fact_esg_pillars[Principle]), CALCULATE(SUM(fact_esg_pillars[Score]), fact_esg_pillars[Level] = "Core"))
+Pillar Full  = IF(ISINSCOPE(dim_company[Short_Name]) && ISINSCOPE(fact_esg_pillars[Principle]), CALCULATE(SUM(fact_esg_pillars[Score]), fact_esg_pillars[Level] = "Full"))
+```
+The `ISINSCOPE` guards return blank at total level, so rank and score matrices show no meaningless totals.
+Verified in Power BI Desktop: default and Alternative perimeter match the Python composite for all nine companies.

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "NIFTY50_ESG_Credit_Risk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "40050761-7102-405f-a8b6-a1a33a836e81"
+  }
+}

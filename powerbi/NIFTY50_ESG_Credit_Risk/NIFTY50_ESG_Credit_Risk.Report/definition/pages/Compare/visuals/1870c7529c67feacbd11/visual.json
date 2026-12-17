@@ -1,0 +1,124 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1870c7529c67feacbd11",
+  "position": {
+    "x": 270,
+    "y": 70,
+    "z": 0,
+    "height": 330,
+    "width": 480,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_company"
+                    }
+                  },
+                  "Property": "Short_Name"
+                }
+              },
+              "queryRef": "dim_company.Short_Name",
+              "nativeQueryRef": "Short_Name"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_composite_inputs"
+                    }
+                  },
+                  "Property": "Financial Score"
+                }
+              },
+              "queryRef": "fact_composite_inputs.Financial Score",
+              "nativeQueryRef": "Financial Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_composite_inputs"
+                    }
+                  },
+                  "Property": "Core ESG Score"
+                }
+              },
+              "queryRef": "fact_composite_inputs.Core ESG Score",
+              "nativeQueryRef": "Core ESG Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_composite_inputs"
+                    }
+                  },
+                  "Property": "Climate Score"
+                }
+              },
+              "queryRef": "fact_composite_inputs.Climate Score",
+              "nativeQueryRef": "Climate Score"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_composite_inputs"
+                  }
+                },
+                "Property": "Financial Score"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Financial, Core ESG and Climate score'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

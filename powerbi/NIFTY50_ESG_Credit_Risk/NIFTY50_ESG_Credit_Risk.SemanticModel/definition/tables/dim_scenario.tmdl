@@ -1,0 +1,37 @@
+table dim_scenario
+	lineageTag: 90a7f806-987e-4dbb-87d0-af986a9caac2
+
+	column Scenario
+		dataType: string
+		lineageTag: 6ec3c523-00af-4583-bb58-3f53f643780e
+		summarizeBy: none
+		sourceColumn: Scenario
+
+	column W_Financial
+		dataType: double
+		lineageTag: 7d03e9d2-b7e5-48ef-9e38-4e58d96a985e
+		summarizeBy: sum
+		sourceColumn: W_Financial
+
+	column W_ESG
+		dataType: double
+		lineageTag: e711c645-e63d-4c71-9591-8031da92e6e5
+		summarizeBy: sum
+		sourceColumn: W_ESG
+
+	column W_Climate
+		dataType: double
+		lineageTag: 982b1652-a531-4fea-ab35-9cd8003bf7aa
+		summarizeBy: sum
+		sourceColumn: W_Climate
+
+	partition dim_scenario = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\dim_scenario.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Scenario", type text}, {"W_Financial", type number}, {"W_ESG", type number}, {"W_Climate", type number}})
+				in
+					Typed
+

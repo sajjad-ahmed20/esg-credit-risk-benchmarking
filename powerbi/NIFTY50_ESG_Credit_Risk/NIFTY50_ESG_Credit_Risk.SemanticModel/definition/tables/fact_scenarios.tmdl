@@ -1,0 +1,56 @@
+table fact_scenarios
+	lineageTag: ea4455c3-fe23-4df9-bb14-96eba42d16ba
+
+	measure 'Scenario Rank' = ```
+			
+			        VAR p = SELECTEDVALUE(fact_scenarios[Perimeter], "Primary")
+			        RETURN
+			            IF(
+			                ISINSCOPE(dim_company[Short_Name]) && ISINSCOPE(fact_scenarios[Scenario]),
+			                CALCULATE(SUM(fact_scenarios[Rank]), fact_scenarios[Perimeter] = p)
+			            )
+			```
+		lineageTag: d9943568-98ba-4dcf-84c4-0507d999151a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Company_ID
+		dataType: string
+		lineageTag: 9a03b5fc-3c8d-42da-96d7-192b14b3dbbe
+		summarizeBy: none
+		sourceColumn: Company_ID
+
+	column Scenario
+		dataType: string
+		lineageTag: 93235676-ebbd-4c1d-a012-6464b0f21d3e
+		summarizeBy: none
+		sourceColumn: Scenario
+
+	column Perimeter
+		dataType: string
+		lineageTag: c8df0844-f0a7-4281-88de-4fec5d3e6e0c
+		summarizeBy: none
+		sourceColumn: Perimeter
+
+	column Score
+		dataType: double
+		lineageTag: a3b9509f-0f20-42e4-b9f9-5684ce205a44
+		summarizeBy: sum
+		sourceColumn: Score
+
+	column Rank
+		dataType: double
+		lineageTag: f93c18ea-7675-4009-bb5d-8c347107eeae
+		summarizeBy: sum
+		sourceColumn: Rank
+
+	partition fact_scenarios = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\fact_scenarios.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Company_ID", type text}, {"Scenario", type text}, {"Perimeter", type text}, {"Score", type number}, {"Rank", type number}})
+				in
+					Typed
+

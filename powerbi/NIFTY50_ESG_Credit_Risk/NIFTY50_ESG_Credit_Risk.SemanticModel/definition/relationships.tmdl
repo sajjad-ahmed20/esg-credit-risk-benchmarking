@@ -1,0 +1,40 @@
+relationship 7928a6be-26c9-4ba8-8327-79613c038ae0
+	fromColumn: fact_composite_inputs.Company_ID
+	toColumn: dim_company.Company_ID
+
+relationship bd8fb249-1876-437c-b770-5849948b991e
+	fromColumn: fact_composite_default.Company_ID
+	toColumn: dim_company.Company_ID
+
+relationship af8ea88e-81c5-41aa-ab68-c9ca2944d903
+	fromColumn: fact_scenarios.Company_ID
+	toColumn: dim_company.Company_ID
+
+relationship 0f91bb98-28db-44d2-8dc4-ef68c81ce0bd
+	fromColumn: fact_esg_summary.Company_ID
+	toColumn: dim_company.Company_ID
+
+relationship 6cee92c6-b826-4df3-8bc3-12cdda9befaf
+	fromColumn: fact_esg_pillars.Company_ID
+	toColumn: dim_company.Company_ID
+
+relationship ca2c6d25-01fd-4ba1-8436-a6780e7371ee
+	fromColumn: fact_esg_indicators.Company_ID
+	toColumn: dim_company.Company_ID
+
+relationship 9390a3d9-8c0b-46c9-be63-b78b30e651ad
+	fromColumn: fact_fin_summary.Company_ID
+	toColumn: dim_company.Company_ID
+
+relationship 64d1fbde-fbd6-414f-a8ba-c3dc73fd79b0
+	fromColumn: fact_fin_ratios.Company_ID
+	toColumn: dim_company.Company_ID
+
+relationship 2014cb18-7b8d-41b4-bbb5-bf8e6fa7104c
+	fromColumn: fact_climate_summary.Company_ID
+	toColumn: dim_company.Company_ID
+
+relationship d71e9351-c54c-4403-ba34-54d284a2508d
+	fromColumn: fact_climate_factors.Company_ID
+	toColumn: dim_company.Company_ID
+

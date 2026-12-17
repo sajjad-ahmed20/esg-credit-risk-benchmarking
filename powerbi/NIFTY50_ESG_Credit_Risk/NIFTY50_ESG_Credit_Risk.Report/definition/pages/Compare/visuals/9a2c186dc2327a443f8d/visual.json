@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9a2c186dc2327a443f8d",
+  "position": {
+    "x": 770,
+    "y": 70,
+    "z": 0,
+    "height": 330,
+    "width": 490,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_company"
+                    }
+                  },
+                  "Property": "Short_Name"
+                }
+              },
+              "queryRef": "dim_company.Short_Name",
+              "nativeQueryRef": "Short_Name"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fin_ratios"
+                    }
+                  },
+                  "Property": "Ratio Score"
+                }
+              },
+              "queryRef": "fact_fin_ratios.Ratio Score",
+              "nativeQueryRef": "Ratio Score"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_fin_ratios"
+                    }
+                  },
+                  "Property": "Metric"
+                }
+              },
+              "queryRef": "fact_fin_ratios.Metric",
+              "nativeQueryRef": "Metric"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Financial ratio scores (0-100)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

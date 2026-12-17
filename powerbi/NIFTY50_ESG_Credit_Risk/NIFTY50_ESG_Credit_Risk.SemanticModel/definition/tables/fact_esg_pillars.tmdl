@@ -1,0 +1,70 @@
+table fact_esg_pillars
+	lineageTag: 53c697b8-7a01-4bcf-b9ea-0439f700f8b8
+
+	measure 'Pillar Score' = ```
+			
+			        IF(
+			            ISINSCOPE(dim_company[Short_Name]) && ISINSCOPE(fact_esg_pillars[Principle]),
+			            SUM(fact_esg_pillars[Score])
+			        )
+			```
+		lineageTag: 68108fea-5864-4c68-b156-ea9044c310b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pillar Core' = ```
+			
+			        IF(
+			            ISINSCOPE(dim_company[Short_Name]) && ISINSCOPE(fact_esg_pillars[Principle]),
+			            CALCULATE(SUM(fact_esg_pillars[Score]), fact_esg_pillars[Level] = "Core")
+			        )
+			```
+		lineageTag: 6ced949b-4bec-4a34-95b8-1fd7886ad243
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pillar Full' = ```
+			
+			        IF(
+			            ISINSCOPE(dim_company[Short_Name]) && ISINSCOPE(fact_esg_pillars[Principle]),
+			            CALCULATE(SUM(fact_esg_pillars[Score]), fact_esg_pillars[Level] = "Full")
+			        )
+			```
+		lineageTag: 94df4db9-a48f-4061-8345-a70de14c099c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Company_ID
+		dataType: string
+		lineageTag: 8b3b465c-3a51-4257-8b34-20c21094c491
+		summarizeBy: none
+		sourceColumn: Company_ID
+
+	column Level
+		dataType: string
+		lineageTag: 722b3132-b2b4-4d1e-8666-3d57e047fb0f
+		summarizeBy: none
+		sourceColumn: Level
+
+	column Principle
+		dataType: string
+		lineageTag: 72fc7eac-09de-4f01-979c-4354e269beb7
+		summarizeBy: none
+		sourceColumn: Principle
+
+	column Score
+		dataType: double
+		lineageTag: c85c0003-057d-467d-a58e-1bc120fad63b
+		summarizeBy: sum
+		sourceColumn: Score
+
+	partition fact_esg_pillars = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\fact_esg_pillars.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Company_ID", type text}, {"Level", type text}, {"Principle", type text}, {"Score", type number}})
+				in
+					Typed
+

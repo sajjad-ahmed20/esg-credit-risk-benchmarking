@@ -1,0 +1,73 @@
+table fact_climate_factors
+	lineageTag: c36ded91-7a2b-4bb9-9b9e-d26ee1f0112c
+
+	column Company_ID
+		dataType: string
+		lineageTag: e9c78944-2d62-4be0-8e9f-432cb61bb05d
+		summarizeBy: none
+		sourceColumn: Company_ID
+
+	column Factor_ID
+		dataType: string
+		lineageTag: df6f06d8-be3c-4b49-91ea-fd219d008153
+		summarizeBy: none
+		sourceColumn: Factor_ID
+
+	column Rating
+		dataType: double
+		lineageTag: 108bcb2b-dcab-4ec7-a3be-df4b7f17e229
+		summarizeBy: sum
+		sourceColumn: Rating
+
+	column Pillar
+		dataType: string
+		lineageTag: fede535f-f29d-4205-a913-646d1aac5c25
+		summarizeBy: none
+		sourceColumn: Pillar
+
+	column Factor
+		dataType: string
+		lineageTag: 6dee47eb-8217-4c32-aedc-99b06d40eafd
+		summarizeBy: none
+		sourceColumn: Factor
+
+	column Sector_Rating
+		dataType: int64
+		lineageTag: 31f4347c-197f-49b6-b519-77ba81e9d3c7
+		summarizeBy: sum
+		sourceColumn: Sector_Rating
+
+	column Evidence_Type
+		dataType: string
+		lineageTag: 14570531-8a59-4902-b3bc-6a2f52a2c26d
+		summarizeBy: none
+		sourceColumn: Evidence_Type
+
+	column Rationale
+		dataType: string
+		lineageTag: 51fc8308-e6bb-439c-9213-0b941f3ccfc0
+		summarizeBy: none
+		sourceColumn: Rationale
+
+	column Source
+		dataType: string
+		lineageTag: e99238aa-5cdf-4444-aa75-1e1184d87d03
+		summarizeBy: none
+		sourceColumn: Source
+
+	column Company_Adjustment
+		dataType: double
+		lineageTag: 202f854a-a0cf-42f5-8ff6-57c1662e7a51
+		summarizeBy: sum
+		sourceColumn: Company_Adjustment
+
+	partition fact_climate_factors = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\fact_climate_factors.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Company_ID", type text}, {"Factor_ID", type text}, {"Rating", type number}, {"Pillar", type text}, {"Factor", type text}, {"Sector_Rating", Int64.Type}, {"Evidence_Type", type text}, {"Rationale", type text}, {"Source", type text}, {"Company_Adjustment", type number}})
+				in
+					Typed
+

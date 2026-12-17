@@ -1,0 +1,73 @@
+table dim_company
+	lineageTag: 4b8ad379-2b75-432c-a192-9c90f02e3e6b
+
+	column Company_ID
+		dataType: string
+		lineageTag: 657ddcfa-0501-4bbe-b6d0-5b824e673978
+		summarizeBy: none
+		sourceColumn: Company_ID
+
+	column Company_Name
+		dataType: string
+		lineageTag: 20f6a4ab-3c6e-4c65-9f5f-6b286642acc7
+		summarizeBy: none
+		sourceColumn: Company_Name
+
+	column Sector
+		dataType: string
+		lineageTag: ed7006d2-8ef9-4ca3-a3b5-dbed9b536014
+		summarizeBy: none
+		sourceColumn: Sector
+
+	column Sector_Risk_Flag
+		dataType: string
+		lineageTag: 9ca46c44-0d6b-45f3-9fca-e7f5e53b9701
+		summarizeBy: none
+		sourceColumn: Sector_Risk_Flag
+
+	column Short_Name
+		dataType: string
+		lineageTag: 4f8d71d7-6779-4578-b998-729e09efbab1
+		summarizeBy: none
+		sourceColumn: Short_Name
+
+	column Primary_Perimeter
+		dataType: string
+		lineageTag: 4f397398-8732-4969-a725-6e753f097974
+		summarizeBy: none
+		sourceColumn: Primary_Perimeter
+
+	column Alternative_Perimeter
+		dataType: string
+		lineageTag: 61e8bd9f-bc96-4096-a4cf-bc094900f57b
+		summarizeBy: none
+		sourceColumn: Alternative_Perimeter
+
+	column Climate_Group
+		dataType: string
+		lineageTag: d5433c0e-7c8b-49b5-9fa9-37b52bf854a1
+		summarizeBy: none
+		sourceColumn: Climate_Group
+
+	column Disclosure_Scope
+		dataType: string
+		lineageTag: 763c0427-238d-4e2e-b343-70772872c008
+		summarizeBy: none
+		sourceColumn: Disclosure_Scope
+
+	column Sector_Risk_Note
+		dataType: string
+		lineageTag: 59d37cad-d9af-413a-8092-54a7c0fcbc8f
+		summarizeBy: none
+		sourceColumn: Sector_Risk_Note
+
+	partition dim_company = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\dim_company.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Company_ID", type text}, {"Company_Name", type text}, {"Sector", type text}, {"Sector_Risk_Flag", type text}, {"Short_Name", type text}, {"Primary_Perimeter", type text}, {"Alternative_Perimeter", type text}, {"Climate_Group", type text}, {"Disclosure_Scope", type text}, {"Sector_Risk_Note", type text}})
+				in
+					Typed
+

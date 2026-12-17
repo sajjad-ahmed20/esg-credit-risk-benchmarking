@@ -1,0 +1,103 @@
+table fact_composite_default
+	lineageTag: f0fd3781-0b95-4f5b-bc33-40091a583653
+
+	column Company_ID
+		dataType: string
+		lineageTag: 1c19c9cf-a48d-45ec-8cd2-31ef7344cb7f
+		summarizeBy: none
+		sourceColumn: Company_ID
+
+	column Composite
+		dataType: double
+		lineageTag: 563c02a3-8796-470c-82d0-07f82d225c0f
+		summarizeBy: sum
+		sourceColumn: Composite
+
+	column Composite_alt
+		dataType: double
+		lineageTag: 75bb3495-a5e2-4293-8692-3abe9aa78756
+		summarizeBy: sum
+		sourceColumn: Composite_alt
+
+	column Comp_low
+		dataType: double
+		lineageTag: cb39f494-9b4f-4a23-bc65-23a2e8dc6626
+		summarizeBy: sum
+		sourceColumn: Comp_low
+
+	column Comp_high
+		dataType: double
+		lineageTag: 0a81d5f5-46b9-480e-a1f4-c32cceb2a763
+		summarizeBy: sum
+		sourceColumn: Comp_high
+
+	column Rank
+		dataType: int64
+		lineageTag: 5238b141-c1b2-4abe-8d07-847b2ea797d1
+		summarizeBy: sum
+		sourceColumn: Rank
+
+	column Rank_alt
+		dataType: int64
+		lineageTag: afcc479b-b94f-4dbb-a4c6-2f807d3924a5
+		summarizeBy: sum
+		sourceColumn: Rank_alt
+
+	column MC_score_p5
+		dataType: double
+		lineageTag: 8b83e71f-1c27-4255-aaba-b2e86f1d2bcb
+		summarizeBy: sum
+		sourceColumn: MC_score_p5
+
+	column MC_score_p50
+		dataType: double
+		lineageTag: 85a793fc-1631-4df0-8add-a605ff22b3a9
+		summarizeBy: sum
+		sourceColumn: MC_score_p50
+
+	column MC_score_p95
+		dataType: double
+		lineageTag: f3cba00a-8640-43a8-8ce2-2d2ae3c8b8d5
+		summarizeBy: sum
+		sourceColumn: MC_score_p95
+
+	column MC_rank_p5
+		dataType: double
+		lineageTag: ae19f117-350d-4f79-b191-70d1863f7dae
+		summarizeBy: sum
+		sourceColumn: MC_rank_p5
+
+	column MC_rank_median
+		dataType: double
+		lineageTag: 6e5dfdf6-c5f7-40d0-bed4-71498454630c
+		summarizeBy: sum
+		sourceColumn: MC_rank_median
+
+	column MC_rank_p95
+		dataType: double
+		lineageTag: 8d69817c-df0a-4f4d-8ba0-f2ef04a7d8b6
+		summarizeBy: sum
+		sourceColumn: MC_rank_p95
+
+	column P_top3
+		dataType: double
+		lineageTag: 5a1d99c6-8418-4234-84fd-2067763bd76e
+		summarizeBy: sum
+		sourceColumn: P_top3
+
+	column P_bottom3
+		dataType: double
+		lineageTag: 2ae54d54-757a-4daf-ade1-8bbd105168a0
+		summarizeBy: sum
+		sourceColumn: P_bottom3
+
+	partition fact_composite_default = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\fact_composite_default.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Company_ID", type text}, {"Composite", type number}, {"Composite_alt", type number}, {"Comp_low", type number}, {"Comp_high", type number}, {"Rank", Int64.Type}, {"Rank_alt", Int64.Type}, {"MC_score_p5", type number}, {"MC_score_p50", type number}, {"MC_score_p95", type number}, {"MC_rank_p5", type number}, {"MC_rank_median", type number}, {"MC_rank_p95", type number}, {"P_top3", type number}, {"P_bottom3", type number}})
+				in
+					Typed
+

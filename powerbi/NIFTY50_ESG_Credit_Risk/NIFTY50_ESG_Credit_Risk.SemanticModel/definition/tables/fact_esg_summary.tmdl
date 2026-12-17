@@ -1,0 +1,61 @@
+table fact_esg_summary
+	lineageTag: 788c9daf-f553-49f6-b14b-797bd3590ce1
+
+	column Company_ID
+		dataType: string
+		lineageTag: f73c38a0-b65a-4d6b-b657-df83c0c6aa41
+		summarizeBy: none
+		sourceColumn: Company_ID
+
+	column Full_ESG
+		dataType: double
+		lineageTag: 3bf9a297-ca1d-451d-a1b9-3481bb122fdc
+		summarizeBy: sum
+		sourceColumn: Full_ESG
+
+	column Core_ESG
+		dataType: double
+		lineageTag: 47dbf0cd-ce89-4d9b-905c-31f21d0f3666
+		summarizeBy: sum
+		sourceColumn: Core_ESG
+
+	column Leadership_Score
+		dataType: double
+		lineageTag: b47a3a66-47cf-4e14-bf99-808ff38aca76
+		summarizeBy: sum
+		sourceColumn: Leadership_Score
+
+	column Avg_Completeness_of_40
+		dataType: double
+		lineageTag: b2f6cb89-df1a-466b-bbc6-4e505cbdd187
+		summarizeBy: sum
+		sourceColumn: Avg_Completeness_of_40
+
+	column Avg_Quality_of_35
+		dataType: double
+		lineageTag: cd647c91-57b4-4320-a788-3a29c8a21cb1
+		summarizeBy: sum
+		sourceColumn: Avg_Quality_of_35
+
+	column Avg_Verification_of_25
+		dataType: double
+		lineageTag: bbf8cb0e-8d5a-4575-a388-945846c08683
+		summarizeBy: sum
+		sourceColumn: Avg_Verification_of_25
+
+	column Core_ESG_Rank
+		dataType: int64
+		lineageTag: cc197ee1-f51a-4a65-be6e-623df9906c9a
+		summarizeBy: sum
+		sourceColumn: Core_ESG_Rank
+
+	partition fact_esg_summary = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\fact_esg_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Company_ID", type text}, {"Full_ESG", type number}, {"Core_ESG", type number}, {"Leadership_Score", type number}, {"Avg_Completeness_of_40", type number}, {"Avg_Quality_of_35", type number}, {"Avg_Verification_of_25", type number}, {"Core_ESG_Rank", Int64.Type}})
+				in
+					Typed
+

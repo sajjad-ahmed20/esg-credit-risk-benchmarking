@@ -1,0 +1,48 @@
+table fact_fin_ratios
+	lineageTag: 778831fb-cdbc-410a-99d4-e90a28571264
+
+	measure 'Ratio Score' = ```
+			
+			        IF(
+			            ISINSCOPE(dim_company[Short_Name]) && ISINSCOPE(fact_fin_ratios[Metric]),
+			            SUM(fact_fin_ratios[Score])
+			        )
+			```
+		lineageTag: c9955800-f567-47a1-930b-56a9c84f8376
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Company_ID
+		dataType: string
+		lineageTag: 5c98b7f2-290d-4b01-aebf-8bacd80451c5
+		summarizeBy: none
+		sourceColumn: Company_ID
+
+	column Metric
+		dataType: string
+		lineageTag: f18298c3-378f-4d03-a81a-c61625d81492
+		summarizeBy: none
+		sourceColumn: Metric
+
+	column Value
+		dataType: double
+		lineageTag: 9a114388-72dd-4121-95bb-0f040a09b804
+		summarizeBy: sum
+		sourceColumn: Value
+
+	column Score
+		dataType: double
+		lineageTag: 28145315-15b0-44ca-807d-5bd44295092b
+		summarizeBy: sum
+		sourceColumn: Score
+
+	partition fact_fin_ratios = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\fact_fin_ratios.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Company_ID", type text}, {"Metric", type text}, {"Value", type number}, {"Score", type number}})
+				in
+					Typed
+

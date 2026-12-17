@@ -1,0 +1,97 @@
+table fact_esg_indicators
+	lineageTag: d024e1c6-a11c-40c8-bb74-a8846b956c3e
+
+	column Company_ID
+		dataType: string
+		lineageTag: 054bf858-da97-4c5a-a5a6-f377c0359147
+		summarizeBy: none
+		sourceColumn: Company_ID
+
+	column Company_Name
+		dataType: string
+		lineageTag: e3ecbdce-efef-46e1-b3cf-fcc7c4a368fb
+		summarizeBy: none
+		sourceColumn: Company_Name
+
+	column Sector
+		dataType: string
+		lineageTag: 5cdf3312-4b56-4a00-9c99-fa2c1f72e1a1
+		summarizeBy: none
+		sourceColumn: Sector
+
+	column Principle
+		dataType: string
+		lineageTag: 3a755b12-df13-4f53-bee5-22b0e8715190
+		summarizeBy: none
+		sourceColumn: Principle
+
+	column Indicator_ID
+		dataType: string
+		lineageTag: 9e0b7fbb-64ea-4b7c-9e13-75cc11ec88e9
+		summarizeBy: none
+		sourceColumn: Indicator_ID
+
+	column Indicator_Description
+		dataType: string
+		lineageTag: b1a78c1c-e9f4-4a36-98a1-c4f89120fb8c
+		summarizeBy: none
+		sourceColumn: Indicator_Description
+
+	column Source_Tier
+		dataType: string
+		lineageTag: 75122910-4ea4-4cc5-9b26-875b5a21b7da
+		summarizeBy: none
+		sourceColumn: Source_Tier
+
+	column Disclosed
+		dataType: string
+		lineageTag: d0f79d58-b47b-4782-a07a-7d85d4c35271
+		summarizeBy: none
+		sourceColumn: Disclosed
+
+	column Completeness_Score
+		dataType: int64
+		lineageTag: 9f18454a-d87b-472b-bf3a-e19a6e6f69bd
+		summarizeBy: sum
+		sourceColumn: Completeness_Score
+
+	column Quality_Score
+		dataType: int64
+		lineageTag: 2ae277f0-7a0f-4edb-8d43-a85e49fe315e
+		summarizeBy: sum
+		sourceColumn: Quality_Score
+
+	column Verification_Score
+		dataType: int64
+		lineageTag: 54ab5df7-1b13-4f2e-a61d-75407d5cd648
+		summarizeBy: sum
+		sourceColumn: Verification_Score
+
+	column Indicator_Total
+		dataType: int64
+		lineageTag: e1fbed00-7d51-4f35-9adc-58743e9dab59
+		summarizeBy: sum
+		sourceColumn: Indicator_Total
+
+	column Source_Page
+		dataType: string
+		lineageTag: 0fb4ec7c-cffa-4eb0-9c79-d9606d104738
+		summarizeBy: none
+		sourceColumn: Source_Page
+
+	column Notes
+		dataType: string
+		lineageTag: 6818a7f2-86d2-4f02-af64-0036c2a440ce
+		summarizeBy: none
+		sourceColumn: Notes
+
+	partition fact_esg_indicators = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\fact_esg_indicators.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Company_ID", type text}, {"Company_Name", type text}, {"Sector", type text}, {"Principle", type text}, {"Indicator_ID", type text}, {"Indicator_Description", type text}, {"Source_Tier", type text}, {"Disclosed", type text}, {"Completeness_Score", Int64.Type}, {"Quality_Score", Int64.Type}, {"Verification_Score", Int64.Type}, {"Indicator_Total", Int64.Type}, {"Source_Page", type text}, {"Notes", type text}})
+				in
+					Typed
+

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2ac1038bba3e7a69a0c7",
+  "position": {
+    "x": 20,
+    "y": 70,
+    "z": 0,
+    "height": 630,
+    "width": 610,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How the scores are built",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Core ESG: 39 BRSR indicators (FY2024-25) on Principles 1, 6 and 8, scored on completeness (40), quality (35) and assurance (25). Core uses the Essential tier.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Financial health: debt to equity, interest cover, EBITDA margin, return on assets and current ratio from each company's audited results filing, scored against sector-specific good/poor bands.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Climate risk: TCFD-style, sector level. Transition 60% (carbon intensity, policy and carbon pricing, technology) and physical 40% (acute, chronic). Higher score = lower risk.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Composite: 45% financial, 30% Core ESG, 25% climate by default; adjustable on page 1.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Perimeter: each company is scored on the scope its BRSR uses (standalone or consolidated); the other scope is the Alternative.",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Source and code: github.com/sajjad-ahmed20/esg-credit-risk-benchmarking",
+                    "textStyle": {
+                      "fontSize": "10pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

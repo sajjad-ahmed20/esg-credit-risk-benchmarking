@@ -1,0 +1,132 @@
+table fact_composite_inputs
+	lineageTag: 95fb149c-dc62-4add-bf85-993fa7f3c1e1
+
+	measure 'W Climate' = 100 - [W Fin Value] - [W ESG Value]
+		formatString: 0
+		lineageTag: 6520ac45-6cba-46e1-a197-66db20b5fe09
+
+	measure 'Weights Valid' = IF([W Climate] >= 0, 1, 0)
+		formatString: 0
+		lineageTag: 94dff0a1-5f1d-4295-a154-252e7a80a239
+
+	measure 'Selected Perimeter' = SELECTEDVALUE(fact_composite_inputs[Perimeter], "Primary")
+		lineageTag: 381c3629-865e-4472-951e-0abf86e25833
+
+	measure 'Composite Score' =
+			IF([Weights Valid] = 0, BLANK(),
+			VAR p  = [Selected Perimeter]
+			VAR wf = [W Fin Value] / 100
+			VAR we = [W ESG Value] / 100
+			VAR wc = [W Climate] / 100
+			RETURN CALCULATE(
+			    SUMX(fact_composite_inputs,
+			         wf * fact_composite_inputs[Financial] + we * fact_composite_inputs[Core_ESG] + wc * fact_composite_inputs[Climate]),
+			    fact_composite_inputs[Perimeter] = p))
+		formatString: 0.0
+		lineageTag: 570f2bad-6cca-4a62-b572-8f9188fb9910
+
+	measure 'Composite Rank' = ```
+			
+			        IF(ISBLANK([Composite Score]), BLANK(),
+			           RANKX(ALL(dim_company), [Composite Score], , DESC, Skip))
+			```
+		formatString: 0
+		lineageTag: 028d8abe-e5e1-4878-ae16-6504439162b9
+
+	measure 'Composite Primary' =
+			VAR wf = [W Fin Value] / 100
+			VAR we = [W ESG Value] / 100
+			VAR wc = [W Climate] / 100
+			RETURN CALCULATE(
+			    SUMX(fact_composite_inputs, wf * fact_composite_inputs[Financial] + we * fact_composite_inputs[Core_ESG] + wc * fact_composite_inputs[Climate]),
+			    fact_composite_inputs[Perimeter] = "Primary")
+		formatString: 0.0
+		lineageTag: b7a3c5a9-100c-4225-b511-b0f5dd0871c6
+
+	measure 'Composite Alternative' =
+			VAR wf = [W Fin Value] / 100
+			VAR we = [W ESG Value] / 100
+			VAR wc = [W Climate] / 100
+			RETURN CALCULATE(
+			    SUMX(fact_composite_inputs, wf * fact_composite_inputs[Financial] + we * fact_composite_inputs[Core_ESG] + wc * fact_composite_inputs[Climate]),
+			    fact_composite_inputs[Perimeter] = "Alternative")
+		formatString: 0.0
+		lineageTag: 5850f2e6-1fa0-4bc5-9c4e-fd2363a55b28
+
+	measure 'Perimeter Gap' = ABS([Composite Primary] - [Composite Alternative])
+		formatString: 0.0
+		lineageTag: 2d784a88-ec62-4602-8092-61143b01f9b6
+
+	measure 'Perimeter Note' =
+			IF([Perimeter Gap] >= 5,
+			    "Perimeter-sensitive: " & FORMAT([Composite Alternative], "0.0") & " on " & MAX(dim_company[Alternative_Perimeter]),
+			    "")
+		lineageTag: a0563b3b-b2f5-4b6a-8c72-05f8fb642b35
+
+	measure 'Financial Score' = ```
+			
+			        VAR p = [Selected Perimeter]
+			        RETURN CALCULATE(SUM(fact_composite_inputs[Financial]), fact_composite_inputs[Perimeter] = p)
+			```
+		lineageTag: 9f7ce0f3-ae95-4000-b12c-9a6876ed6da8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Core ESG Score' = ```
+			
+			        VAR p = [Selected Perimeter]
+			        RETURN CALCULATE(SUM(fact_composite_inputs[Core_ESG]), fact_composite_inputs[Perimeter] = p)
+			```
+		lineageTag: a9491df1-bdfc-4876-bf53-cb8e1a31e5f5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Climate Score' = ```
+			
+			        VAR p = [Selected Perimeter]
+			        RETURN CALCULATE(SUM(fact_composite_inputs[Climate]), fact_composite_inputs[Perimeter] = p)
+			```
+		lineageTag: 0896073e-bce5-42b8-bef4-04c1d388701c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Company_ID
+		dataType: string
+		lineageTag: 2f1f8d04-1626-4647-a478-5d4b40a2b16e
+		summarizeBy: none
+		sourceColumn: Company_ID
+
+	column Perimeter
+		dataType: string
+		lineageTag: 293715d2-06bf-4172-aec6-bb5dbc542a19
+		summarizeBy: none
+		sourceColumn: Perimeter
+
+	column Financial
+		dataType: double
+		lineageTag: 65cc7066-9502-4ae3-99cb-0f6e29f7105b
+		summarizeBy: sum
+		sourceColumn: Financial
+
+	column Core_ESG
+		dataType: double
+		lineageTag: 369c0cb9-dd61-4e74-905e-a83d599e2375
+		summarizeBy: sum
+		sourceColumn: Core_ESG
+
+	column Climate
+		dataType: double
+		lineageTag: 7fe0ca66-4ed0-437d-b3c9-16f55e4724b9
+		summarizeBy: sum
+		sourceColumn: Climate
+
+	partition fact_composite_inputs = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\fact_composite_inputs.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Company_ID", type text}, {"Perimeter", type text}, {"Financial", type number}, {"Core_ESG", type number}, {"Climate", type number}})
+				in
+					Typed
+

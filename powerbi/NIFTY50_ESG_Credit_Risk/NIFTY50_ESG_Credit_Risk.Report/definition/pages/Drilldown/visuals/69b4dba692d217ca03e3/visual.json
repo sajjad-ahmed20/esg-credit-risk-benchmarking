@@ -1,0 +1,245 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "69b4dba692d217ca03e3",
+  "position": {
+    "x": 240,
+    "y": 70,
+    "z": 0,
+    "height": 190,
+    "width": 1020,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_company"
+                    }
+                  },
+                  "Property": "Short_Name"
+                }
+              },
+              "queryRef": "dim_company.Short_Name",
+              "nativeQueryRef": "Short_Name"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_composite_default"
+                        }
+                      },
+                      "Property": "Composite"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_composite_default.Composite)",
+              "nativeQueryRef": "Sum of Composite"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_composite_default"
+                        }
+                      },
+                      "Property": "Composite_alt"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_composite_default.Composite_alt)",
+              "nativeQueryRef": "Sum of Composite_alt"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_composite_default"
+                        }
+                      },
+                      "Property": "Rank"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_composite_default.Rank)",
+              "nativeQueryRef": "Sum of Rank"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_composite_default"
+                        }
+                      },
+                      "Property": "Rank_alt"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_composite_default.Rank_alt)",
+              "nativeQueryRef": "Sum of Rank_alt"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_fin_summary"
+                        }
+                      },
+                      "Property": "Financial_Health_Score"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_fin_summary.Financial_Health_Score)",
+              "nativeQueryRef": "Sum of Financial_Health_Score"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_esg_summary"
+                        }
+                      },
+                      "Property": "Core_ESG"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_esg_summary.Core_ESG)",
+              "nativeQueryRef": "Sum of Core_ESG"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_esg_summary"
+                        }
+                      },
+                      "Property": "Full_ESG"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_esg_summary.Full_ESG)",
+              "nativeQueryRef": "Sum of Full_ESG"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact_climate_summary"
+                        }
+                      },
+                      "Property": "Climate_Risk_Score"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fact_climate_summary.Climate_Risk_Score)",
+              "nativeQueryRef": "Sum of Climate_Risk_Score"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_company"
+                  }
+                },
+                "Property": "Short_Name"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scores at default weights (45/30/25), both perimeters'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "36b1798081dab3ee5580",
+  "position": {
+    "x": 240,
+    "y": 275,
+    "z": 0,
+    "height": 225,
+    "width": 1020,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_company"
+                    }
+                  },
+                  "Property": "Short_Name"
+                }
+              },
+              "queryRef": "dim_company.Short_Name",
+              "nativeQueryRef": "Short_Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_esg_indicators"
+                    }
+                  },
+                  "Property": "Indicator_ID"
+                }
+              },
+              "queryRef": "fact_esg_indicators.Indicator_ID",
+              "nativeQueryRef": "Indicator_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_esg_indicators"
+                    }
+                  },
+                  "Property": "Indicator_Description"
+                }
+              },
+              "queryRef": "fact_esg_indicators.Indicator_Description",
+              "nativeQueryRef": "Indicator_Description"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_esg_indicators"
+                    }
+                  },
+                  "Property": "Source_Tier"
+                }
+              },
+              "queryRef": "fact_esg_indicators.Source_Tier",
+              "nativeQueryRef": "Source_Tier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_esg_indicators"
+                    }
+                  },
+                  "Property": "Disclosed"
+                }
+              },
+              "queryRef": "fact_esg_indicators.Disclosed",
+              "nativeQueryRef": "Disclosed"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_esg_indicators"
+                    }
+                  },
+                  "Property": "Indicator_Total"
+                }
+              },
+              "queryRef": "fact_esg_indicators.Indicator_Total",
+              "nativeQueryRef": "Indicator_Total"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_esg_indicators"
+                    }
+                  },
+                  "Property": "Notes"
+                }
+              },
+              "queryRef": "fact_esg_indicators.Notes",
+              "nativeQueryRef": "Notes"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_esg_indicators"
+                  }
+                },
+                "Property": "Indicator_Total"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'BRSR indicators (lowest score first = biggest gaps)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b86561b6ccd8dc344dbb",
+  "position": {
+    "x": 20,
+    "y": 312,
+    "z": 0,
+    "height": 80,
+    "width": 260,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_composite_inputs"
+                    }
+                  },
+                  "Property": "W Climate"
+                }
+              },
+              "queryRef": "fact_composite_inputs.W Climate",
+              "nativeQueryRef": "W Climate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Climate weight (%) = 100 - the other two'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

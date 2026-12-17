@@ -1,0 +1,31 @@
+table fact_fin_summary
+	lineageTag: 9925d686-2520-4d24-bcb6-075470633d41
+
+	column Company_ID
+		dataType: string
+		lineageTag: 32adcced-6d37-4cd0-8c80-e5a69b171bf9
+		summarizeBy: none
+		sourceColumn: Company_ID
+
+	column Financial_Health_Score
+		dataType: double
+		lineageTag: 5f442e63-5097-4221-944d-3487c75c66aa
+		summarizeBy: sum
+		sourceColumn: Financial_Health_Score
+
+	column Rank
+		dataType: int64
+		lineageTag: 1f09b93b-e3cd-4e70-9513-0daebd879c94
+		summarizeBy: sum
+		sourceColumn: Rank
+
+	partition fact_fin_summary = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\fact_fin_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Company_ID", type text}, {"Financial_Health_Score", type number}, {"Rank", Int64.Type}})
+				in
+					Typed
+

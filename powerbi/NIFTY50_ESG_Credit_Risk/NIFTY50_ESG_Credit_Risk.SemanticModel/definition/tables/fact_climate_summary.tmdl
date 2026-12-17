@@ -1,0 +1,49 @@
+table fact_climate_summary
+	lineageTag: a9a1c9c4-b880-4667-9166-a7ffaafe38d7
+
+	column Company_ID
+		dataType: string
+		lineageTag: 7b431d06-c774-4ee9-a62b-ecc579e0a45f
+		summarizeBy: none
+		sourceColumn: Company_ID
+
+	column Transition_score
+		dataType: double
+		lineageTag: 96ecf40b-93d9-4737-8229-c7d688929338
+		summarizeBy: sum
+		sourceColumn: Transition_score
+
+	column Physical_score
+		dataType: double
+		lineageTag: 73399be3-de6e-48d4-8988-193c4e936a50
+		summarizeBy: sum
+		sourceColumn: Physical_score
+
+	column Climate_Risk_Score
+		dataType: double
+		lineageTag: 647553c2-3a95-4a15-befe-0f3ec6a3e6f9
+		summarizeBy: sum
+		sourceColumn: Climate_Risk_Score
+
+	column Rank
+		dataType: int64
+		lineageTag: e9f09d4c-b488-4464-8671-af78c55159bc
+		summarizeBy: sum
+		sourceColumn: Rank
+
+	column Tied_with_others
+		dataType: string
+		lineageTag: b9210032-f5c0-43a9-b9c8-524c2a80b356
+		summarizeBy: none
+		sourceColumn: Tied_with_others
+
+	partition fact_climate_summary = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\fact_climate_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Company_ID", type text}, {"Transition_score", type number}, {"Physical_score", type number}, {"Climate_Risk_Score", type number}, {"Rank", Int64.Type}, {"Tied_with_others", type text}})
+				in
+					Typed
+

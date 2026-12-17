@@ -27,7 +27,7 @@ RETURN CALCULATE(
          wf * fact_composite_inputs[Financial] + we * fact_composite_inputs[Core_ESG] + wc * fact_composite_inputs[Climate]),
     fact_composite_inputs[Perimeter] = p))''','0.0'),
 'Composite Rank':('''IF(ISBLANK([Composite Score]), BLANK(),
-RANKX(ALLSELECTED(dim_company[Company_ID]), [Composite Score], , DESC, Skip))''','0'),
+RANKX(ALL(dim_company), [Composite Score], , DESC, Skip))''','0'),
 'Composite Primary':('''VAR wf = [W Fin Value] / 100
 VAR we = [W ESG Value] / 100
 VAR wc = [W Climate] / 100

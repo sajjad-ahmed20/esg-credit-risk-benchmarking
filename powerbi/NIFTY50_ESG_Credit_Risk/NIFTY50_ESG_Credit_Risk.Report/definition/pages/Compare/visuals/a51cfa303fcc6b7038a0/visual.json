@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a51cfa303fcc6b7038a0",
+  "position": {
+    "x": 270,
+    "y": 420,
+    "z": 0,
+    "height": 280,
+    "width": 990,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_company"
+                    }
+                  },
+                  "Property": "Short_Name"
+                }
+              },
+              "queryRef": "dim_company.Short_Name",
+              "nativeQueryRef": "Short_Name"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_esg_pillars"
+                    }
+                  },
+                  "Property": "Pillar Core"
+                }
+              },
+              "queryRef": "fact_esg_pillars.Pillar Core",
+              "nativeQueryRef": "Pillar Core"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_esg_pillars"
+                    }
+                  },
+                  "Property": "Pillar Full"
+                }
+              },
+              "queryRef": "fact_esg_pillars.Pillar Full",
+              "nativeQueryRef": "Pillar Full"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_esg_pillars"
+                    }
+                  },
+                  "Property": "Principle"
+                }
+              },
+              "queryRef": "fact_esg_pillars.Principle",
+              "nativeQueryRef": "Principle"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'BRSR principle scores: Core (Essential) and Full, by principle'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

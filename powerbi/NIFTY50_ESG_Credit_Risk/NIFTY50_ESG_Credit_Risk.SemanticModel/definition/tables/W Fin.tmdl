@@ -1,0 +1,18 @@
+table 'W Fin'
+	lineageTag: bb7a1089-0363-4225-8df8-ce73c6eddd0b
+
+	measure 'W Fin Value' = SELECTEDVALUE('W Fin'[W Fin], 45)
+		formatString: 0
+		lineageTag: ec14aa19-c156-489e-b9d7-108dbf0b201d
+
+	column 'W Fin'
+		dataType: int64
+		formatString: 0
+		lineageTag: e4e9eae5-0ca1-40f1-93ea-549c06c2b69e
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'W Fin' = calculated
+		mode: import
+		source = GENERATESERIES(0, 100, 5)
+

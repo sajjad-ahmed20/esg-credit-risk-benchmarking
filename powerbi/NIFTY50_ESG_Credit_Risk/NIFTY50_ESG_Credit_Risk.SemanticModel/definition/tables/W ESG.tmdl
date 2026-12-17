@@ -1,0 +1,18 @@
+table 'W ESG'
+	lineageTag: dc7f0459-e267-4998-8ba1-afeb8ee833de
+
+	measure 'W ESG Value' = SELECTEDVALUE('W ESG'[W ESG], 30)
+		formatString: 0
+		lineageTag: b97b4d7a-e946-4d83-836b-474b0f05aa61
+
+	column 'W ESG'
+		dataType: int64
+		formatString: 0
+		lineageTag: 30621d92-d728-478e-8c3c-11624fd3832a
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'W ESG' = calculated
+		mode: import
+		source = GENERATESERIES(0, 100, 5)
+

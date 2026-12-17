@@ -1,0 +1,177 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f99b7f9dc4ef99f77e96",
+  "position": {
+    "x": 240,
+    "y": 515,
+    "z": 0,
+    "height": 185,
+    "width": 1020,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_company"
+                    }
+                  },
+                  "Property": "Short_Name"
+                }
+              },
+              "queryRef": "dim_company.Short_Name",
+              "nativeQueryRef": "Short_Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_climate_factors"
+                    }
+                  },
+                  "Property": "Factor"
+                }
+              },
+              "queryRef": "fact_climate_factors.Factor",
+              "nativeQueryRef": "Factor"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_climate_factors"
+                    }
+                  },
+                  "Property": "Sector_Rating"
+                }
+              },
+              "queryRef": "fact_climate_factors.Sector_Rating",
+              "nativeQueryRef": "Sector_Rating"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_climate_factors"
+                    }
+                  },
+                  "Property": "Company_Adjustment"
+                }
+              },
+              "queryRef": "fact_climate_factors.Company_Adjustment",
+              "nativeQueryRef": "Company_Adjustment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_climate_factors"
+                    }
+                  },
+                  "Property": "Rating"
+                }
+              },
+              "queryRef": "fact_climate_factors.Rating",
+              "nativeQueryRef": "Rating"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_climate_factors"
+                    }
+                  },
+                  "Property": "Evidence_Type"
+                }
+              },
+              "queryRef": "fact_climate_factors.Evidence_Type",
+              "nativeQueryRef": "Evidence_Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_climate_factors"
+                    }
+                  },
+                  "Property": "Rationale"
+                }
+              },
+              "queryRef": "fact_climate_factors.Rationale",
+              "nativeQueryRef": "Rationale"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_climate_factors"
+                  }
+                },
+                "Property": "Rating"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Climate factor ratings (1 low risk - 5 high risk) with evidence'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

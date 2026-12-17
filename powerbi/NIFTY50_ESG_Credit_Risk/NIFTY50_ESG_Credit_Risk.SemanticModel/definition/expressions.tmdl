@@ -1,0 +1,5 @@
+expression DataFolder = "C:\PATH\TO\esg-credit-risk-benchmarking\powerbi\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9daff354-fbbc-4972-8f03-e4b1e4a9fb53
+
+	annotation PBI_ResultType = Text
+
