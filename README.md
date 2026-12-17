@@ -21,7 +21,7 @@ Robustness: scenario tests and a 5,000-draw Dirichlet Monte Carlo over weights.
 ESG disclosure quality varies little across the companies (Core ESG 69.9-76.9) while financial health varies widely (28-100); the two are only weakly related (Spearman -0.21, n=9, not significant). Disclosure scores alone do not separate credit strength.
 
 ## Dashboard
-`powerbi/NIFTY50_ESG_Credit_Risk/` is the finished Power BI project (PBIP, open in Power BI Desktop; see its README for the one-time data-folder setting). Five pages: Ranking (financial/ESG weight and perimeter sliders), Compare, Company drill-down, Scenarios and robustness, Method and limits. `powerbi/data/` holds the tables behind it and `powerbi/DAX_measures.md` the measures.
+`powerbi/NIFTY50_ESG_Credit_Risk/` is the finished Power BI project (PBIP, open in Power BI Desktop; see its README for the one-time data-folder setting). Five pages: Ranking (financial/ESG weight and perimeter sliders), Compare, Company drill-down, Scenarios and robustness, Method and limits. The committed project is the source of truth: `tools/build_pbip.py` regenerates only the base model and lacks the later helper measures listed in `DAX_measures.md`. `powerbi/data/` holds the tables behind it and `powerbi/DAX_measures.md` the measures.
 
 ## Composite result
 | Rank | Company | Composite | If alternative perimeter |
