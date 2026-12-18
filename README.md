@@ -23,6 +23,14 @@ ESG disclosure quality varies little across the companies (Core ESG 69.9-76.9) w
 ## Dashboard
 `powerbi/NIFTY50_ESG_Credit_Risk/` is the finished Power BI project (PBIP, open in Power BI Desktop; see its README for the one-time data-folder setting). Five pages: Ranking (financial/ESG weight and perimeter sliders), Compare, Company drill-down, Scenarios and robustness, Method and limits. The committed project is the source of truth: `tools/build_pbip.py` regenerates only the base model and lacks the later helper measures listed in `DAX_measures.md`. `powerbi/data/` holds the tables behind it and `powerbi/DAX_measures.md` the measures.
 
+## Screenshots
+| | |
+|---|---|
+| ![Ranking](docs/screenshots/1-ranking.png) | ![Compare](docs/screenshots/2-compare.png) |
+| ![Company drill-down](docs/screenshots/3-company-drilldown.png) | ![Scenarios](docs/screenshots/4-scenarios.png) |
+
+Pages 1-4 of the Power BI report (default weights 45/30/25; page 5 is a text page on method and limits: `docs/screenshots/5-method.png`).
+
 ## Composite result
 | Rank | Company | Composite | If alternative perimeter |
 |---|---|---|---|
