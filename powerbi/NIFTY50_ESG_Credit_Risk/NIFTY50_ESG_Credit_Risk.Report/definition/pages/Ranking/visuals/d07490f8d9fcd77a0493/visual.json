@@ -3,7 +3,7 @@
   "name": "d07490f8d9fcd77a0493",
   "position": {
     "x": 20,
-    "y": 70,
+    "y": 92,
     "z": 0,
     "height": 72,
     "width": 260,
@@ -90,6 +90,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'Financial weight (%)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

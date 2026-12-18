@@ -3,7 +3,7 @@
   "name": "b86561b6ccd8dc344dbb",
   "position": {
     "x": 20,
-    "y": 312,
+    "y": 334,
     "z": 0,
     "height": 80,
     "width": 260,
@@ -49,6 +49,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'Climate weight (%) = 100 - the other two'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

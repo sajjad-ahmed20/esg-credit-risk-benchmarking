@@ -3,10 +3,10 @@
   "name": "e8b3ebc3111e557085cf",
   "position": {
     "x": 270,
-    "y": 385,
+    "y": 407,
     "z": 0,
     "height": 315,
-    "width": 620,
+    "width": 500,
     "tabOrder": 0
   },
   "visual": {
@@ -133,6 +133,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'Composite score: 5th, median and 95th percentile across random weights'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

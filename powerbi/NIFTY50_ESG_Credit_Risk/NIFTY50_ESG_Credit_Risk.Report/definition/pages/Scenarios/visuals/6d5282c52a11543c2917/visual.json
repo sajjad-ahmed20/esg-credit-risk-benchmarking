@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "6d5282c52a11543c2917",
   "position": {
-    "x": 905,
-    "y": 385,
+    "x": 785,
+    "y": 407,
     "z": 0,
     "height": 315,
-    "width": 355,
+    "width": 475,
     "tabOrder": 0
   },
   "visual": {
@@ -152,6 +152,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'Random-weight rank range and top/bottom-three odds'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

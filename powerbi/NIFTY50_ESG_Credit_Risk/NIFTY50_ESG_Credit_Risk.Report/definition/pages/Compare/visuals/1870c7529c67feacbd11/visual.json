@@ -3,10 +3,10 @@
   "name": "1870c7529c67feacbd11",
   "position": {
     "x": 270,
-    "y": 70,
+    "y": 92,
     "z": 0,
     "height": 330,
-    "width": 480,
+    "width": 390,
     "tabOrder": 0
   },
   "visual": {
@@ -113,6 +113,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'Financial, Core ESG and Climate score'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

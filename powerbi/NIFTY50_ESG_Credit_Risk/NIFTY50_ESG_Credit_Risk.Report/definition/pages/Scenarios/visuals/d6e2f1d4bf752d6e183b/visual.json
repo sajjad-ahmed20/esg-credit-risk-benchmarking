@@ -3,7 +3,7 @@
   "name": "d6e2f1d4bf752d6e183b",
   "position": {
     "x": 270,
-    "y": 70,
+    "y": 92,
     "z": 0,
     "height": 300,
     "width": 990,
@@ -85,6 +85,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'Rank by weight scenario (1 = strongest)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

@@ -3,9 +3,9 @@
   "name": "56afc50c8aecae662489",
   "position": {
     "x": 650,
-    "y": 70,
+    "y": 92,
     "z": 0,
-    "height": 630,
+    "height": 560,
     "width": 610,
     "tabOrder": 0
   },
@@ -21,7 +21,7 @@
                   {
                     "value": "Limits to keep in mind",
                     "textStyle": {
-                      "fontSize": "13pt",
+                      "fontSize": "17pt",
                       "fontWeight": "bold"
                     }
                   }
@@ -32,7 +32,7 @@
                   {
                     "value": "Only nine companies, so rankings are indicative, not statistical.",
                     "textStyle": {
-                      "fontSize": "10pt"
+                      "fontSize": "14pt"
                     }
                   }
                 ]
@@ -42,7 +42,7 @@
                   {
                     "value": "Climate scores are sector-level: HUL, Nestle India and Britannia tie. Most climate ratings are analyst judgement, flagged per row on page 3.",
                     "textStyle": {
-                      "fontSize": "10pt"
+                      "fontSize": "14pt"
                     }
                   }
                 ]
@@ -52,7 +52,7 @@
                   {
                     "value": "ITC and ONGC reach the 100 ceiling on financial health, which compresses differences at the top.",
                     "textStyle": {
-                      "fontSize": "10pt"
+                      "fontSize": "14pt"
                     }
                   }
                 ]
@@ -62,7 +62,7 @@
                   {
                     "value": "Core ESG spans only about 70-77, so it separates companies little; the order is driven mainly by financial health and climate.",
                     "textStyle": {
-                      "fontSize": "10pt"
+                      "fontSize": "14pt"
                     }
                   }
                 ]
@@ -72,7 +72,7 @@
                   {
                     "value": "Composite weights are a design choice, not estimated from default data.",
                     "textStyle": {
-                      "fontSize": "10pt"
+                      "fontSize": "14pt"
                     }
                   }
                 ]
@@ -82,7 +82,7 @@
                   {
                     "value": "ONGC and Tata Steel scores swing by 15+ points between standalone and consolidated perimeters; quote their ranks as ranges.",
                     "textStyle": {
-                      "fontSize": "10pt"
+                      "fontSize": "14pt"
                     }
                   }
                 ]
@@ -92,7 +92,7 @@
                   {
                     "value": "Not investment or credit advice. Independent research.",
                     "textStyle": {
-                      "fontSize": "10pt"
+                      "fontSize": "14pt"
                     }
                   }
                 ]

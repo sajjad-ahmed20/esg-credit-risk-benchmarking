@@ -3,7 +3,7 @@
   "name": "f99b7f9dc4ef99f77e96",
   "position": {
     "x": 240,
-    "y": 515,
+    "y": 537,
     "z": 0,
     "height": 185,
     "width": 1020,
@@ -166,6 +166,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'Climate factor ratings (1 low risk - 5 high risk) with evidence'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

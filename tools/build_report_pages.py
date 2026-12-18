@@ -16,9 +16,13 @@ def ps(e,p): return {'field':{'Aggregation':{'Expression':{'Column':{**ref(e),'P
 def P(k,e,p): return {'M':pm,'S':ps}.get(k,pc)(e,p)
 def pm(e,p): return proj(M(e,p),e,p)
 def base(name,x,y,wd,h,z=0):
+    if y>=60: y+=22
+    if h==52: h=64
     return {"$schema":VC,"name":name,"position":{"x":x,"y":y,"z":z,"height":h,"width":wd,"tabOrder":z}}
 def titled(v,title):
-    v['visual'].setdefault('visualContainerObjects',{})['title']=[{"properties":{"show":litb(True),"text":lit(title)}}]
+    o=v['visual'].setdefault('visualContainerObjects',{})
+    o['title']=[{"properties":{"show":litb(True),"text":lit(title)}}]
+    o['background']=[{"properties":{"show":litb(True),"color":{"solid":{"color":{"expr":{"Literal":{"Value":"'#FFFFFF'"}}}}}}}]
     return v
 def textbox(page,key,x,y,wd,h,paras,z=0):
     v=base(vid(page+key),x,y,wd,h,z)
@@ -53,6 +57,7 @@ def bar(page,key,x,y,wd,h,cat,vals,title,sort=None,z=0,vtype="clusteredBarChart"
     q={"queryState":{"Category":{"projections":[pc(*cat)]},"Y":{"projections":[P(k,e,p) for k,e,p in vals]}}}
     if sort: q.update(sortdef(SF(sort[0],sort[1],sort[2]),sort[3]))
     v['visual']={"visualType":vtype,"query":q,"drillFilterOtherVisuals":True}
+    if len(vals)==1: v['visual']['objects']={"dataPoint":[{"properties":{"fill":{"solid":{"color":{"expr":{"Literal":{"Value":"'#2A7F62'"}}}}}}}]}
     w(f'pages/{page}/visuals/{v["name"]}/visual.json',titled(v,title))
 def matrix(page,key,x,y,wd,h,rows,cols,vals,title,z=0):
     v=base(vid(page+key),x,y,wd,h,z)
@@ -61,7 +66,7 @@ def matrix(page,key,x,y,wd,h,rows,cols,vals,title,z=0):
     v['visual']={"visualType":"pivotTable","query":{"queryState":qs},"drillFilterOtherVisuals":True}
     w(f'pages/{page}/visuals/{v["name"]}/visual.json',titled(v,title))
 def page(name,disp):
-    w(f'pages/{name}/page.json',{"$schema":f"{B}/page/2.0.0/schema.json","name":name,"displayName":disp,"displayOption":"FitToPage","height":720,"width":1280})
+    w(f'pages/{name}/page.json',{"$schema":f"{B}/page/2.0.0/schema.json","name":name,"displayName":disp,"displayOption":"FitToPage","height":720,"width":1280,"objects":{"background":[{"properties":{"color":{"solid":{"color":{"expr":{"Literal":{"Value":"'#EEF3F1'"}}}}},"transparency":{"expr":{"Literal":{"Value":"0D"}}}}}]}})
 PAGES=[("Ranking","1 Ranking"),("Compare","2 Compare"),("Drilldown","3 Company drill-down"),("Scenarios","4 Scenarios and robustness"),("Method","5 Method and limits")]
 for n,d in PAGES: page(n,d)
 w('pages/pages.json',{"$schema":f"{B}/pagesMetadata/1.0.0/schema.json","pageOrder":[n for n,_ in PAGES],"activePageName":"Ranking"})
@@ -73,15 +78,15 @@ slicer("Ranking","wesg",20,150,260,72,'W ESG','W ESG',"ESG weight (%)","Dropdown
 slicer("Ranking","perim",20,230,260,72,FC,'Perimeter',"Perimeter","Dropdown",False)
 card("Ranking","wclim",20,312,260,80,FC,'W Climate',"Climate weight (%) = 100 - the other two")
 textbox("Ranking","how",20,402,260,294,[("How to use",12,True),("Weights start at 45 / 30 / 25. Pick a financial and an ESG weight from the lists; climate takes the rest. If the two add to more than 100 the visuals go blank.",10,False),("Perimeter: Primary is the scope each company's BRSR uses; Alternative is the other (standalone vs consolidated).",10,False),("A flag in the Note column means the rank depends on the perimeter by 5 points or more.",10,False)])
-bar("Ranking","bar",300,70,400,400,(DC,'Short_Name'),[('M',FC,'Composite Score')],"Composite score by company",sort=('M',FC,'Composite Score','Descending'))
-table("Ranking","tbl",710,70,550,400,[('C',DC,'Short_Name'),('M',FC,'Composite Score'),('M',FC,'Composite Rank'),('M',FC,'Perimeter Note'),('C',DC,'Sector_Risk_Flag')],"Ranking, flags and perimeter sensitivity",sort=('M',FC,'Composite Rank','Ascending'),name="e2f082e7b10721929b75")
-textbox("Ranking","foot",300,490,960,206,[("Reading this page",12,True),("Sector_Risk_Flag is an overlay shown beside the score; it does not change the number. Climate flags are rule-based (climate score below 30 = High, below 50 = Elevated).",10,False),("The weights are a design choice, not estimated from default data. Page 4 shows how far the ranks move with the weights.",10,False),("ONGC and Tata Steel move by 15+ points between perimeters, so quote their rank as a range.",10,False)])
+bar("Ranking","bar",300,70,270,400,(DC,'Short_Name'),[('M',FC,'Composite Score')],"Composite score by company",sort=('M',FC,'Composite Score','Descending'))
+table("Ranking","tbl",585,70,675,400,[('C',DC,'Short_Name'),('M',FC,'Composite Score'),('M',FC,'Composite Rank'),('M',FC,'Perimeter Note'),('C',DC,'Sector_Risk_Flag')],"Ranking, flags and perimeter sensitivity",sort=('M',FC,'Composite Rank','Ascending'),name="e2f082e7b10721929b75")
+textbox("Ranking","foot",300,490,960,206,[("Key takeaways (default weights, 45/30/25)",12,True),("ITC, HUL and Nestle India rank 1-3; NTPC and Tata Steel are weakest, held back by high climate risk and weaker finances.",10,False),("ONGC is the unstable one: 4th on its standalone perimeter, 7th on consolidated, so read its rank as a range.",10,False),("Disclosure quality (Core ESG) is similar across all nine, so the order is driven mainly by financial health and climate risk.",10,False),("Sector_Risk_Flag is an overlay beside the score and does not change it. The weights are a design choice, tested on page 4.",9,False)])
 # ---- Page 2
 textbox("Compare","title",20,8,1240,52,[("Compare companies",20,True),("Select companies on the left (Ctrl-click for several). Scores follow the perimeter chosen here.",11,False)])
 slicer("Compare","co",20,70,230,350,DC,'Short_Name',"Companies","Basic",True)
 slicer("Compare","perim",20,430,230,72,FC,'Perimeter',"Perimeter","Dropdown",False)
-bar("Compare","bar",270,70,480,330,(DC,'Short_Name'),[('M',FC,'Financial Score'),('M',FC,'Core ESG Score'),('M',FC,'Climate Score')],"Financial, Core ESG and Climate score",sort=('M',FC,'Financial Score','Descending'))
-matrix("Compare","fin",770,70,490,330,[(DC,'Short_Name')],[('fact_fin_ratios','Metric')],[('M','fact_fin_ratios','Ratio Score')],"Financial ratio scores (0-100)")
+bar("Compare","bar",270,70,390,330,(DC,'Short_Name'),[('M',FC,'Financial Score'),('M',FC,'Core ESG Score'),('M',FC,'Climate Score')],"Financial, Core ESG and Climate score",sort=('M',FC,'Financial Score','Descending'))
+matrix("Compare","fin",675,70,585,330,[(DC,'Short_Name')],[('fact_fin_ratios','Metric')],[('M','fact_fin_ratios','Ratio Score')],"Financial ratio scores (0-100)")
 matrix("Compare","esg",270,420,990,280,[(DC,'Short_Name')],[('fact_esg_pillars','Principle')],[('M','fact_esg_pillars','Pillar Core'),('M','fact_esg_pillars','Pillar Full')],"BRSR principle scores: Core (Essential) and Full, by principle")
 # ---- Page 3
 textbox("Drilldown","title",20,8,1240,52,[("Company drill-down",20,True),("Pick one company on the left; every table below filters to it. With none selected they show all nine.",11,False)])
@@ -95,10 +100,10 @@ textbox("Scenarios","title",20,8,1240,52,[("Scenarios and robustness",20,True),(
 slicer("Scenarios","perim",20,70,230,72,'fact_scenarios','Perimeter',"Perimeter","Dropdown",False)
 textbox("Scenarios","note",20,155,230,545,[("What to look for",12,True),("Companies whose rank barely changes across columns are robust to the weights.",10,False),("Companies whose rank swings (ONGC, Tata Motors, ITC in the climate-heavy case) depend on how you weigh the three scores.",10,False),("Switch the perimeter to see ONGC and Tata Steel move.",10,False),("The random-weight spread pools both perimeters.",10,False)])
 matrix("Scenarios","mx",270,70,990,300,[(DC,'Short_Name')],[('fact_scenarios','Scenario')],[('M','fact_scenarios','Scenario Rank')],"Rank by weight scenario (1 = strongest)")
-bar("Scenarios","mc",270,385,620,315,(DC,'Short_Name'),[('S','fact_composite_default','MC_score_p5'),('S','fact_composite_default','MC_score_p50'),('S','fact_composite_default','MC_score_p95')],"Composite score: 5th, median and 95th percentile across random weights",sort=('S','fact_composite_default','MC_score_p50','Descending'))
-table("Scenarios","mct",905,385,355,315,[('C',DC,'Short_Name'),('C','fact_composite_default','MC_rank_p5'),('C','fact_composite_default','MC_rank_median'),('C','fact_composite_default','MC_rank_p95'),('C','fact_composite_default','P_top3'),('C','fact_composite_default','P_bottom3')],"Random-weight rank range and top/bottom-three odds",sort=('C','fact_composite_default','MC_rank_median','Ascending'))
+bar("Scenarios","mc",270,385,500,315,(DC,'Short_Name'),[('S','fact_composite_default','MC_score_p5'),('S','fact_composite_default','MC_score_p50'),('S','fact_composite_default','MC_score_p95')],"Composite score: 5th, median and 95th percentile across random weights",sort=('S','fact_composite_default','MC_score_p50','Descending'))
+table("Scenarios","mct",785,385,475,315,[('C',DC,'Short_Name'),('C','fact_composite_default','MC_rank_p5'),('C','fact_composite_default','MC_rank_median'),('C','fact_composite_default','MC_rank_p95'),('C','fact_composite_default','P_top3'),('C','fact_composite_default','P_bottom3')],"Random-weight rank range and top/bottom-three odds",sort=('C','fact_composite_default','MC_rank_median','Ascending'))
 # ---- Page 5
 textbox("Method","title",20,8,1240,52,[("Method and limits",20,True)])
-textbox("Method","m1",20,70,610,630,[("How the scores are built",13,True),("Core ESG: 39 BRSR indicators (FY2024-25) on Principles 1, 6 and 8, scored on completeness (40), quality (35) and assurance (25). Core uses the Essential tier.",10,False),("Financial health: debt to equity, interest cover, EBITDA margin, return on assets and current ratio from each company's audited results filing, scored against sector-specific good/poor bands.",10,False),("Climate risk: TCFD-style, sector level. Transition 60% (carbon intensity, policy and carbon pricing, technology) and physical 40% (acute, chronic). Higher score = lower risk.",10,False),("Composite: 45% financial, 30% Core ESG, 25% climate by default; adjustable on page 1.",10,False),("Perimeter: each company is scored on the scope its BRSR uses (standalone or consolidated); the other scope is the Alternative.",10,False),("Source and code: github.com/sajjad-ahmed20/esg-credit-risk-benchmarking",10,False)])
-textbox("Method","m2",650,70,610,630,[("Limits to keep in mind",13,True),("Only nine companies, so rankings are indicative, not statistical.",10,False),("Climate scores are sector-level: HUL, Nestle India and Britannia tie. Most climate ratings are analyst judgement, flagged per row on page 3.",10,False),("ITC and ONGC reach the 100 ceiling on financial health, which compresses differences at the top.",10,False),("Core ESG spans only about 70-77, so it separates companies little; the order is driven mainly by financial health and climate.",10,False),("Composite weights are a design choice, not estimated from default data.",10,False),("ONGC and Tata Steel scores swing by 15+ points between standalone and consolidated perimeters; quote their ranks as ranges.",10,False),("Not investment or credit advice. Independent research.",10,False)])
+textbox("Method","m1",20,70,610,560,[("How the scores are built",17,True),("Core ESG: 39 BRSR indicators (FY2024-25) on Principles 1, 6 and 8, scored on completeness (40), quality (35) and assurance (25). Core uses the Essential tier.",14,False),("Financial health: debt to equity, interest cover, EBITDA margin, return on assets and current ratio from each company's audited results filing, scored against sector-specific good/poor bands.",14,False),("Climate risk: TCFD-style, sector level. Transition 60% (carbon intensity, policy and carbon pricing, technology) and physical 40% (acute, chronic). Higher score = lower risk.",14,False),("Composite: 45% financial, 30% Core ESG, 25% climate by default; adjustable on page 1.",14,False),("Perimeter: each company is scored on the scope its BRSR uses (standalone or consolidated); the other scope is the Alternative.",14,False),("Source and code: github.com/sajjad-ahmed20/esg-credit-risk-benchmarking",14,False)])
+textbox("Method","m2",650,70,610,560,[("Limits to keep in mind",17,True),("Only nine companies, so rankings are indicative, not statistical.",14,False),("Climate scores are sector-level: HUL, Nestle India and Britannia tie. Most climate ratings are analyst judgement, flagged per row on page 3.",14,False),("ITC and ONGC reach the 100 ceiling on financial health, which compresses differences at the top.",14,False),("Core ESG spans only about 70-77, so it separates companies little; the order is driven mainly by financial health and climate.",14,False),("Composite weights are a design choice, not estimated from default data.",14,False),("ONGC and Tata Steel scores swing by 15+ points between standalone and consolidated perimeters; quote their ranks as ranges.",14,False),("Not investment or credit advice. Independent research.",14,False)])
 print('ok')

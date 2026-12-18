@@ -3,7 +3,7 @@
   "name": "36b1798081dab3ee5580",
   "position": {
     "x": 240,
-    "y": 275,
+    "y": 297,
     "z": 0,
     "height": 225,
     "width": 1020,
@@ -166,6 +166,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'BRSR indicators (lowest score first = biggest gaps)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

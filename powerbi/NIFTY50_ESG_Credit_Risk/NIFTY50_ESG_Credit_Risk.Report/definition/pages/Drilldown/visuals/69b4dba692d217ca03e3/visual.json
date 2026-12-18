@@ -3,7 +3,7 @@
   "name": "69b4dba692d217ca03e3",
   "position": {
     "x": 240,
-    "y": 70,
+    "y": 92,
     "z": 0,
     "height": 190,
     "width": 1020,
@@ -234,6 +234,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'Scores at default weights (45/30/25), both perimeters'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

@@ -3,7 +3,7 @@
   "name": "a51cfa303fcc6b7038a0",
   "position": {
     "x": 270,
-    "y": 420,
+    "y": 442,
     "z": 0,
     "height": 280,
     "width": 990,
@@ -99,6 +99,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'BRSR principle scores: Core (Essential) and Full, by principle'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

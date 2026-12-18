@@ -3,7 +3,7 @@
   "name": "1f4340886fb174d15242",
   "position": {
     "x": 20,
-    "y": 70,
+    "y": 92,
     "z": 0,
     "height": 350,
     "width": 230,
@@ -90,6 +90,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'Companies'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

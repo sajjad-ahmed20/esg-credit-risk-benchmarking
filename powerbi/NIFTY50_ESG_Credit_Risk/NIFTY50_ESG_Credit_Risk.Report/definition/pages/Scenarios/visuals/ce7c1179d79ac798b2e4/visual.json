@@ -3,7 +3,7 @@
   "name": "ce7c1179d79ac798b2e4",
   "position": {
     "x": 20,
-    "y": 70,
+    "y": 92,
     "z": 0,
     "height": 72,
     "width": 230,
@@ -90,6 +90,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'Perimeter'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

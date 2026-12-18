@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e2f082e7b10721929b75",
   "position": {
-    "x": 710,
-    "y": 70,
+    "x": 585,
+    "y": 92,
     "z": 0,
     "height": 400,
-    "width": 550,
+    "width": 675,
     "tabOrder": 0
   },
   "visual": {
@@ -138,6 +138,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'Ranking, flags and perimeter sensitivity'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }

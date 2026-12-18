@@ -3,7 +3,7 @@
   "name": "e91ab2a8388de2191d54",
   "position": {
     "x": 300,
-    "y": 490,
+    "y": 512,
     "z": 0,
     "height": 206,
     "width": 960,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Reading this page",
+                    "value": "Key takeaways (default weights, 45/30/25)",
                     "textStyle": {
                       "fontSize": "12pt",
                       "fontWeight": "bold"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sector_Risk_Flag is an overlay shown beside the score; it does not change the number. Climate flags are rule-based (climate score below 30 = High, below 50 = Elevated).",
+                    "value": "ITC, HUL and Nestle India rank 1-3; NTPC and Tata Steel are weakest, held back by high climate risk and weaker finances.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }
@@ -40,7 +40,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The weights are a design choice, not estimated from default data. Page 4 shows how far the ranks move with the weights.",
+                    "value": "ONGC is the unstable one: 4th on its standalone perimeter, 7th on consolidated, so read its rank as a range.",
                     "textStyle": {
                       "fontSize": "10pt"
                     }
@@ -50,9 +50,19 @@
               {
                 "textRuns": [
                   {
-                    "value": "ONGC and Tata Steel move by 15+ points between perimeters, so quote their rank as a range.",
+                    "value": "Disclosure quality (Core ESG) is similar across all nine, so the order is driven mainly by financial health and climate risk.",
                     "textStyle": {
                       "fontSize": "10pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sector_Risk_Flag is an overlay beside the score and does not change it. The weights are a design choice, tested on page 4.",
+                    "textStyle": {
+                      "fontSize": "9pt"
                     }
                   }
                 ]

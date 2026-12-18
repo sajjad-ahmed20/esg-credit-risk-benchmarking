@@ -3,7 +3,7 @@
   "name": "78ad73fd4f6b7b6a2851",
   "position": {
     "x": 20,
-    "y": 150,
+    "y": 172,
     "z": 0,
     "height": 72,
     "width": 260,
@@ -90,6 +90,30 @@
               "expr": {
                 "Literal": {
                   "Value": "'ESG weight (%)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
                 }
               }
             }
